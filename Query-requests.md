@@ -1,13 +1,13 @@
 # Query requests
 
-## Classes
+# Classes
 Request classes are located under the package `in.bigdolph.jnano.rpc.query.request`, and response classes under `in.bigdolph.jnano.rpc.query.response`.
 
 All query request classes extend from `RPCRequest`, which each specify a response class as a generic type parameter. Response classes extend `RPCResponse`, however some  requests return a pure `RPCResponse` if no arguments need to be returned.
 
 
-## Examples
-### Retrieving information
+# Examples
+## Retrieving information
 The following example code queries the version of the node's software and local ledger, and prints it out to the console terminal.
 
 ```java
@@ -53,8 +53,9 @@ This gives the following response:
 New account: xrb_33o8k3bgxxqdwh4pprhdcs9rb1srxzd5u1z5343h38zmgzqcyadzztki9t86
 ```
 
+---
 
-## Command lookup table
+# Command lookup table
 
 <table>
   <tr>
@@ -627,7 +628,7 @@ New account: xrb_33o8k3bgxxqdwh4pprhdcs9rb1srxzd5u1z5343h38zmgzqcyadzztki9t86
   </tr>
 </table>
 
-### Note definitions
+## Note definitions
 - <a name="note-1">**†1**</a> Unit conversion requests are deprecated, use native CurrencyUnit utility instead
 - <a name="note-2">**†2**</a> `BlockCreateRequest` is abstract - use the appropriate subclass for signing block types:
   - `SendBlockCreateRequest` for SEND blocks
