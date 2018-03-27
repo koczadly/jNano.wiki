@@ -8,7 +8,7 @@ TODO
 The code below constructs a new callback server to listen on, and begins listening.
 
 ```java
-CallbackServer server = new CallbackServer(7077); //Initialise the callback listening server on port 7077
+BlockCallbackServer server = new BlockCallbackServer(7077); //Initialise the callback listening server on port 7077
 server.registerListener(new ExampleListener()); //Register a listener
 server.start(); //Start the server (in separate thread)
 ```
@@ -16,10 +16,10 @@ server.start(); //Start the server (in separate thread)
 The code demonstrated below defines a listener, which will print the block's information to the console.
 
 ```java
-class ExampleListener implements CallbackBlockListener {
+class ExampleListener implements BlockCallbackListener {
 
     @Override
-    public void onNewBlock(InetAddress nodeAddress, String context, CallbackBlock block) {
+    public void onNewBlock(BlockInfo block, String target, InetAddress node) {
         System.out.println("New block received: " + block.getBlockHash()); //Outputs the block hash
         System.out.println("Type: " + block.getBlock().getType().toString()); //Outputs block type
         if(block.getTransactionalAmount() != null) {
