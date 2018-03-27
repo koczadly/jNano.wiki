@@ -1,8 +1,7 @@
-# Block callback
-## Introduction
+# What is a block callback?
 TODO
 
-## Node configuration
+# Node configuration
 TODO
 
 # Example
