@@ -1,7 +1,7 @@
 # Introduction
 TODO
 
-# Examples
+# Example
 The code below constructs a new callback server to listen on, and begins listening.
 
 ```java
