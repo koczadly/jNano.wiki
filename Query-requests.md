@@ -6,6 +6,54 @@ Request classes are located under the package `in.bigdolph.jnano.rpc.query.reque
 All query request classes extend from `RPCRequest`, which each specify a response class as a generic type parameter. Response classes extend `RPCResponse`, however some  requests return a pure `RPCResponse` if no arguments need to be returned.
 
 
+## Examples
+### Retrieving information
+The following example code queries the version of the node's software and local ledger, and prints it out to the console terminal.
+
+```java
+try {
+    RPCQueryNode node = new RPCQueryNode(); //Initialize the node - defaults to 127.0.0.1:7076
+    
+    NodeVersionRequest request = new NodeVersionRequest(); //Construct the request
+    NodeVersionResponse response = node.processRequest(request); //Send request to the node
+    
+    System.out.println("Node version: " + response.getNodeVendor()); //Output node version
+} catch (RPCQueryException | IOException e) {
+    e.printStackTrace();
+}
+```
+
+This gives the following response:
+
+```text
+Node version: RaiBlocks 10.0
+```
+
+## Interacting with the node
+Interacting with the node, the ledger and its wallets is just as simple as the example above.
+The following sample sends a request to the node to create a new account for the specified wallet ID.
+
+```java
+try {
+    RPCQueryNode node = new RPCQueryNode(); //Initialize the node - defaults to 127.0.0.1:7076
+    
+    String walletId = "B4ECF585D887B590907949C41F73BB11AA0BD4FD98563CC5D810EF26FAAD948E";
+    AccountCreateRequest request = new AccountCreateRequest(walletId); //Construct the request
+    AccountResponse response = node.processRequest(request); //Send request to the node
+    
+    System.out.println("New account: " + response.getAccountAddress()); //Output new account
+} catch (RPCQueryException | IOException e) {
+    e.printStackTrace();
+}
+```
+
+This gives the following response:
+
+```text
+New account: xrb_33o8k3bgxxqdwh4pprhdcs9rb1srxzd5u1z5343h38zmgzqcyadzztki9t86
+```
+
+
 ## Command lookup table
 
 <table>
