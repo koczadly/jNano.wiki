@@ -5,7 +5,7 @@ TODO
 TODO
 
 # Example
-The code below constructs a new callback server to listen on, and begins listening.
+The code below constructs a new callback server to listen on, and will notify the registered listener of new blocks.
 
 ```java
 BlockCallbackServer server = new BlockCallbackServer(7077); //Initialise the callback listening server on port 7077
