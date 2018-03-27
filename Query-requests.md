@@ -3,7 +3,7 @@
 # Classes
 Request classes are located under the package `in.bigdolph.jnano.rpc.query.request`, and response classes under `in.bigdolph.jnano.rpc.query.response`.
 
-All query request classes extend from `RPCRequest`, which each specify a response class as a generic type parameter. Response classes extend `RPCResponse`, however some  requests return a pure `RPCResponse` if no arguments need to be returned.
+All query request classes extend from `RPCRequest`, which each specify a response class as a generic type parameter. Response classes extend `RPCResponse`, however some  requests return a standalone `RPCResponse` if no arguments are expected to be returned by the node.
 
 
 # Examples
