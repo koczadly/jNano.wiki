@@ -1,7 +1,8 @@
-# Introduction to query requests
+# Query requests
+## Introduction
 TODO
 
-# Node configuration
+## Node configuration
 TODO
 
 # Classes
