@@ -1,7 +1,7 @@
 # Introduction
 TODO
 
-# Node configuration
+## Node configuration
 TODO
 
 # Example
