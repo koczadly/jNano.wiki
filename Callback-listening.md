@@ -13,6 +13,7 @@ The code demonstrated below defines a listener, which will print the block's inf
 
 ```java
 class ExampleListener implements CallbackBlockListener {
+
     @Override
     public void onNewBlock(InetAddress nodeAddress, String context, CallbackBlock block) {
         System.out.println("New block received: " + block.getBlockHash()); //Outputs the block hash
@@ -21,6 +22,7 @@ class ExampleListener implements CallbackBlockListener {
             System.out.println("Value: " + block.getTransactionalAmount().toString()); //Outputs associated value
         }
     }
+
 }
 ```
 
