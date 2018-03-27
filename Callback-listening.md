@@ -1,7 +1,7 @@
-# Introduction
+# What is callback listening?
 TODO
 
-## Node configuration
+# Node configuration
 TODO
 
 # Example
