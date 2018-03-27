@@ -1,4 +1,8 @@
-# Query requests
+# What are query requests?
+TODO
+
+# Node configuration
+TODO
 
 # Classes
 Request classes are located under the package `in.bigdolph.jnano.rpc.query.request`, and response classes under `in.bigdolph.jnano.rpc.query.response`.
