@@ -1,6 +1,6 @@
 # Callback listening
 
-## Examples <a name="examples">
+## Examples
 The code below constructs a new callback server to listen on, and begins listening.
 ```java
 CallbackServer server = new CallbackServer(7077); //Initialise the callback listening server on port 7077
