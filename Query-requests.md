@@ -1,4 +1,4 @@
-# What are query requests?
+# Introduction to query requests
 TODO
 
 # Node configuration
