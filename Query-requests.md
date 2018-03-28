@@ -11,41 +11,24 @@ All query request classes extend from `RPCRequest`, which each specify a respons
 
 
 # Examples
-## Retrieving information
-The following example code queries the version of the node's software and local ledger, and prints it out to the console terminal.
-
-```java
-try {
-    RPCQueryNode node = new RPCQueryNode(); //Initialize the node - defaults to 127.0.0.1:7076
-    
-    NodeVersionRequest request = new NodeVersionRequest(); //Construct the request
-    NodeVersionResponse response = node.processRequest(request); //Send request to the node
-    
-    System.out.println("Node version: " + response.getNodeVendor()); //Output node version
-} catch (RPCQueryException | IOException e) {
-    e.printStackTrace();
-}
-```
-
-This gives the following response:
-
-```text
-Node version: RaiBlocks 10.0
-```
-
-## Interacting with the node
-Interacting with the node, the ledger and its wallets is just as simple as the example above.
+## Synchronous queries
+Interacting with the node, the ledger and its wallets is a relatively simple process.
 The following sample sends a request to the node to create a new account for the specified wallet ID.
 
 ```java
 try {
-    RPCQueryNode node = new RPCQueryNode(); //Initialize the node - defaults to 127.0.0.1:7076
+    //Initialize the node - defaults to 127.0.0.1:7076
+    RPCQueryNode node = new RPCQueryNode();
     
-    String walletId = "B4ECF585D887B590907949C41F73BB11AA0BD4FD98563CC5D810EF26FAAD948E";
-    AccountCreateRequest request = new AccountCreateRequest(walletId); //Construct the request
-    AccountResponse response = node.processRequest(request); //Send request to the node
+    //Construct the request (and pass query arguments)
+    AccountCreateRequest request = new AccountCreateRequest(
+        "B4ECF585D887B590907949C41F73BB11AA0BD4FD98563CC5D810EF26FAAD948E"); //Wallet ID argument
     
-    System.out.println("New account: " + response.getAccountAddress()); //Output new account
+    //Send request to the node synchronously and retrieve response
+    AccountResponse response = node.processRequest(request);
+    
+    //Output new account
+    System.out.println("New account: " + response.getAccountAddress());
 } catch (RPCQueryException | IOException e) {
     e.printStackTrace();
 }
@@ -56,6 +39,46 @@ This gives the following response:
 ```text
 New account: xrb_33o8k3bgxxqdwh4pprhdcs9rb1srxzd5u1z5343h38zmgzqcyadzztki9t86
 ```
+
+## Asynchronous queries
+You can also make asynchronous requests to the node, which will prevent the called thread from locking up by utilizing a thread pool and callbacks.
+The following example code queries the version of the node's software and local ledger, and prints it out to the console terminal.
+
+```java
+//Initialize the node - defaults to 127.0.0.1:7076
+RPCQueryNode node = new RPCQueryNode();
+
+//Construct the request
+NodeVersionRequest request = new NodeVersionRequest();
+
+//Create the callback method (could also construct in-line anonymous class)
+QueryCallback<> callback = new CallbackExample();
+
+//Send the request to the node (asynchronously)
+node.processRequestAsync(request, callback);
+```
+
+```java
+class CallbackExample implements QueryCallback<NodeVersionRequest, NodeVersionResponse> {
+    public void onResponse(NodeVersionRequest query, NodeVersionResponse response) {
+        System.out.println("Node version: " + response.getNodeVendor()); //Print the node version
+    }
+    
+    public void onFailure(Q query, Exception ex) {
+        if(ex instanceof RPCQueryException) { //Issue with the request or problem with node
+            System.out.println("RPC exception occured: " + ex.getMessage());
+        }
+        e.printStackTrace();
+    }
+}
+```
+
+This gives the following response:
+
+```text
+Node version: RaiBlocks 10.0
+```
+
 
 ---
 
