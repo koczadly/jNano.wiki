@@ -22,13 +22,42 @@ To make asynchronous requests (using a separate thread), pass the request instan
 along with a QueryCallback instance for handling the response. Once the command has been processed by the remote node, the appropriate callback function will be called from the thread, where either the response or exception can be handled.
 
 The following RPC exceptions are automatically parsed:
-- **RpcQueryException** - The default RPC exception, thrown if there is an error with the query or node
-- **RpcInvalidRequestArgumentException** - Thrown if one of the given request arguments are invalid
-- **RpcWalletLockedException** - Thrown when a query needs access to a wallet and it is locked
-- **RpcInvalidAuthTokenException** - Thrown when the set authentication token doesn't match the node's
-- **RpcControlDisabledException** - Thrown when a request needs control access but it's disabled on the node
-- **RpcInvalidRequestJsonException** - Thrown if the node was unable to parse the sent request (usually indicative of a Gson error)
-- **RpcUnknownCommandException** - Thrown if the node does not understand the request command
+
+<table>
+  <tr>
+    <th>Exception class</th>
+    <th>Description</th>
+  </tr>
+
+  <tr>
+    <td>RpcQueryException</td>
+    <td>The default base RPC exception, thrown if there is an error with the query or node</td>
+  </tr>
+  <tr>
+    <td>RpcInvalidRequestArgumentException</td>
+    <td>Thrown if one of the given request arguments are invalid</td>
+  </tr>
+  <tr>
+    <td>RpcWalletLockedException</td>
+    <td>Thrown when a query needs access to a wallet which is locked</td>
+  </tr>
+  <tr>
+    <td>RpcInvalidAuthTokenException</td>
+    <td>Thrown when the set authentication token doesn't match the node's</td>
+  </tr>
+  <tr>
+    <td>RpcControlDisabledException</td>
+    <td>Thrown when a request needs control access but it's disabled on the node</td>
+  </tr>
+  <tr>
+    <td>RpcInvalidRequestJsonException</td>
+    <td>Thrown if the node was unable to parse the sent request (usually indicative of a Gson error)</td>
+  </tr>
+  <tr>
+    <td>RpcUnknownCommandException</td>
+    <td>Thrown if the node does not understand the request command</td>
+  </tr>
+</table>
 
 ## Examples
 ### Synchronous queries
@@ -110,10 +139,10 @@ Node version: RaiBlocks 10.0
 
 <table>
   <tr>
-    <td><b>RPC Command</b></td>
-    <td><b>Request Class</b></td>
-    <td><b>Response Class</b></td>
-    <td><b>Notes</b></td>
+    <th><b>RPC Command</b></th>
+    <th><b>Request Class</b></th>
+    <th><b>Response Class</b></th>
+    <th><b>Notes</b></th>
   </tr>
   
   <tr>
