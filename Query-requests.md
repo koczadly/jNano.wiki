@@ -52,28 +52,32 @@ RPCQueryNode node = new RPCQueryNode();
 NodeVersionRequest request = new NodeVersionRequest();
 
 //Create the callback method (could also construct in-line anonymous class)
-QueryCallback<> callback = new CallbackExample();
+QueryCallback<NodeVersionResponse> callback = new CallbackExample();
 
 //Send the request to the node (asynchronously)
 node.processRequestAsync(request, callback);
 ```
 
 ```java
-class CallbackExample implements QueryCallback<NodeVersionRequest, NodeVersionResponse> {
-    public void onResponse(NodeVersionRequest query, NodeVersionResponse response) {
+class CallbackExample implements QueryCallback<NodeVersionResponse> {
+    
+    @Override
+    public void onResponse(NodeVersionResponse response) { //Called if the response is successful
         System.out.println("Node version: " + response.getNodeVendor()); //Print the node version
     }
     
-    public void onFailure(Q query, Exception ex) {
+    @Override
+    public void onFailure(Exception ex) { //Called if there was an error when processing
         if(ex instanceof RPCQueryException) { //Issue with the request or problem with node
             System.out.println("RPC exception occured: " + ex.getMessage());
         }
         e.printStackTrace();
     }
+
 }
 ```
 
-This gives the following response:
+This gives the following response output in the console:
 
 ```text
 Node version: RaiBlocks 10.0
