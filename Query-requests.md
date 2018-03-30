@@ -13,11 +13,11 @@ In order to make RPC requests, the external node needs to be correctly configure
 - `rpc > enable_control` needs to be set to `true` to permit the additional control commands
 - `rpc > authorization_token` value should either be empty, or match the set auth token value within the library
 
-## How to make query requests
+# How to use the library
 TODO
 
-# Examples
-## Synchronous queries
+## Examples
+### Synchronous queries
 Interacting with the node, the ledger and its wallets is a relatively simple process.
 The following sample sends a request to the node to create a new account for the specified wallet ID.
 
@@ -46,7 +46,7 @@ This gives the following response:
 New account: xrb_33o8k3bgxxqdwh4pprhdcs9rb1srxzd5u1z5343h38zmgzqcyadzztki9t86
 ```
 
-## Asynchronous queries
+### Asynchronous queries
 You can also make asynchronous requests to the node, which will prevent the called thread from locking up by utilizing a thread pool and callbacks.
 The following example code queries the version of the node's software and local ledger, and prints it out to the console terminal.
 
@@ -92,7 +92,7 @@ Node version: RaiBlocks 10.0
 
 ---
 
-# Command lookup table
+## Command lookup table
 
 <table>
   <tr>
