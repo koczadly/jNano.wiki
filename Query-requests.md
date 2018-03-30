@@ -1,14 +1,20 @@
-# What is a query request?
+# Introduction to query requests
+## What is a query request?
+A query request is simply a command which can be sent to the official Nano node through RPC commands. Requests can be used for changing the state of a node or it's configured wallets, or for obtaining information from it about its current status or retrieving the block details from the ledger.
+
+Requests are first serialized into the relevant JSON syntax and then sent over the HTTP protocol to the specified node address and port. From here the node will execute the command and feedback any necessary information as a response, which is then deserialized into the appropriate class.
+
+## Node configuration
+In order to make RPC requests, the external node needs to be correctly configured to accept and listen for them. To do this, you will need to open the config.json file in the nodes local working directory and make the following changes:
+
+- `rpc_enable` must be set to `true` in order for the node to accept RPC commands
+- `rpc > address` should be set to the network the RPC sever should bind to - for local IPv4 connections, use `::ffff:127.0.0.1`
+- `rpc > port` is the port which the RPC server binds to - default is 7076
+- `rpc > enable_control` needs to be set to `true` to permit control commands
+- `rpc > authorization_token` value should either be empty, or match the set auth token value within the library
+
+## How to make query requests
 TODO
-
-# Node configuration
-TODO
-
-# Classes
-Request classes are located under the package `in.bigdolph.jnano.rpc.query.request`, and response classes under `in.bigdolph.jnano.rpc.query.response`.
-
-All query request classes extend from `RPCRequest`, which each specify a response class as a generic type parameter. Response classes extend `RPCResponse`, however some  requests return a standalone `RPCResponse` if no arguments are expected to be returned by the node.
-
 
 # Examples
 ## Synchronous queries
