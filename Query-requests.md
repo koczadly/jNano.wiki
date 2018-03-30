@@ -10,7 +10,7 @@ In order to make RPC requests, the external node needs to be correctly configure
 - `rpc_enable` must be set to `true` in order for the node to accept RPC commands
 - `rpc > address` should be set to the network the RPC sever should bind to - for local IPv4 connections, use `::ffff:127.0.0.1`
 - `rpc > port` is the port which the RPC server binds to - default is 7076
-- `rpc > enable_control` needs to be set to `true` to permit control commands
+- `rpc > enable_control` needs to be set to `true` to permit the additional control commands
 - `rpc > authorization_token` value should either be empty, or match the set auth token value within the library
 
 ## How to make query requests
