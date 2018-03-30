@@ -14,7 +14,12 @@ In order to make RPC requests, the external node needs to be correctly configure
 - `rpc > authorization_token` value should either be empty, or match the set auth token value within the library
 
 # How to use the library
-Use the `in.bigdolph.jnano.rpc.query.RPCQueryNode` class to specify a remote node which accepts RPC requests through the available constructors. To specify and configure a request, use one of the available pre-defined classes listed in the table below, and pass it to either the `processRequest` or `processRequestAsync` public methods - you will now be able to retrieve the response information from the returned class.
+Use the `in.bigdolph.jnano.rpc.query.RPCQueryNode` class to specify a remote node which accepts RPC requests through the available constructors. To specify and configure a request, use one of the available pre-defined classes listed in the lookup table below.
+
+If you want to make a synchronous request (using the current thread), pass the request instance to the `processRequest` function, and the node's response will be returned as the suitable class or an RPCQueryException will be thrown.
+
+To make asynchronous requests (using a separate thread), pass the request instance to the `processRequestAsync` function, 
+along with a QueryCallback instance for handling the response. Once the command has been processed by the remote node, the appropriate callback function will be called from the thread, where either the response or exception can be handled.
 
 ## Examples
 ### Synchronous queries
@@ -43,7 +48,7 @@ try {
 This gives the following response:
 
 ```text
-New account: xrb_33o8k3bgxxqdwh4pprhdcs9rb1srxzd5u1z5343h38zmgzqcyadzztki9t86
+New account: xrb_34qjpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiz
 ```
 
 ### Asynchronous queries
