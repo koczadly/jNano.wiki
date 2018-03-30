@@ -14,7 +14,7 @@ In order to make RPC requests, the external node needs to be correctly configure
 - `rpc > authorization_token` value should either be empty, or match the set auth token value within the library
 
 # How to use the library
-TODO
+Use the `in.bigdolph.jnano.rpc.query.RPCQueryNode` to specify a remote node which accepts RPC requests through the available constructors. To specify and configure a request, use one of the available pre-defined classes listed in the table below, and pass it to either the `processRequest` or `processRequestAsync` public methods - you will now be able to retrieve the response information from the returned class.
 
 ## Examples
 ### Synchronous queries
@@ -665,7 +665,7 @@ Node version: RaiBlocks 10.0
   </tr>
 </table>
 
-## Note definitions
+### Note definitions
 - <a name="note-1">**†1**</a> Unit conversion requests are deprecated, use native CurrencyUnit utility instead
 - <a name="note-2">**†2**</a> `BlockCreateRequest` is abstract - use the appropriate subclass for signing block types:
   - `SendBlockCreateRequest` for SEND blocks
