@@ -21,9 +21,14 @@ Finally, you will need to start the server so it can handle the HTTP requests an
 The code below constructs a new callback server to listen on, and will notify the registered listener of new blocks.
 
 ```java
-BlockCallbackServer server = new BlockCallbackServer(7077); //Initialise the callback listening server on port 7077
-server.registerListener(new ExampleListener()); //Register a listener
-server.start(); //Start the server (in separate thread)
+//Initialise the callback listening server on port 8080
+BlockCallbackServer server = new BlockCallbackServer(8080);
+
+//Register the listener (defined below)
+server.registerListener(new ExampleListener());
+
+//Start the server (in separate thread)
+server.start();
 ```
 
 The code demonstrated below defines a listener, which will print the block's information to the console.
