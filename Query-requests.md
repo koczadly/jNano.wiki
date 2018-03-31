@@ -715,7 +715,7 @@ Node version: RaiBlocks 10.0
 </table>
 
 ### Note definitions
-- <a name="note-1">**†1**</a> Unit conversion requests are deprecated, use native CurrencyUnit utility instead
+- <a name="note-1">**†1**</a> Unit conversion requests are deprecated, use native `CurrencyDivisor` utility instead
 - <a name="note-2">**†2**</a> `BlockCreateRequest` is abstract - use the appropriate subclass for signing block types:
   - `SendBlockCreateRequest` for SEND blocks
   - `ReceiveBlockCreateRequest` for RECEIVE blocks
