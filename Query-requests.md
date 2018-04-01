@@ -8,10 +8,10 @@ Requests are first serialized into the relevant JSON syntax and then sent over t
 In order to make RPC requests, the external node needs to be correctly configured to accept and listen for them. To do this, you will need to open the `config.json` file in the nodes local working directory and make the following changes:
 
 - `rpc_enable` must be set to `true` in order for the node to accept RPC commands
-- `rpc > address` should be set to the network the RPC sever should bind to - for local IPv4 connections, use `::ffff:127.0.0.1`
-- `rpc > port` is the port which the RPC server binds to - default is 7076
-- `rpc > enable_control` needs to be set to `true` if you wish to use the control commands
-- `rpc > authorization_token` value should either be empty, or match the set authentication token value in your program
+- `rpc/address` should be set to the network the RPC sever should bind to - for local IPv4 connections, use `::ffff:127.0.0.1`
+- `rpc/port` is the port which the RPC server binds to - default is 7076
+- `rpc/enable_control` needs to be set to `true` if you wish to use the control commands
+- `rpc/authorization_token` value should either be empty, or match the set authentication token value in your program
 
 # How to use the library
 Use the `in.bigdolph.jnano.rpc.query.RpcQueryNode` class to specify a remote node which accepts RPC requests through the available constructors. To specify and configure a request, use one of the available pre-defined classes listed in the lookup table below.
