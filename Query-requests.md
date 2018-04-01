@@ -403,6 +403,9 @@ Node version: RaiBlocks 10.0
     <td rowspan="5"><a href="#note-2">†2</a></td>
   </tr>
   <tr>
+    <td><sub>compute.sign.</sub>StateBlockCreateRequest</td>
+  </tr>
+  <tr>
     <td><sub>compute.sign.</sub>SendBlockCreateRequest</td>
   </tr>
   <tr>
@@ -725,6 +728,7 @@ Node version: RaiBlocks 10.0
 ### Note definitions
 - <a name="note-1">**†1**</a> Unit conversion requests are deprecated, use native `CurrencyDivisor` utility instead
 - <a name="note-2">**†2**</a> `BlockCreateRequest` is abstract - use the appropriate subclass for signing block types:
+  - `StateBlockCreateRequest` for new STATE (universal) blocks
   - `SendBlockCreateRequest` for SEND blocks
   - `ReceiveBlockCreateRequest` for RECEIVE blocks
   - `OpenBlockCreateRequest` for OPEN blocks
