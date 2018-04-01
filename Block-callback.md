@@ -6,9 +6,9 @@ The node sends notifies receivers through an HTTP request to the configured IP, 
 
 ## Node configuration
 In order to utilise the block callback system, you will need to make the following changes to your nodes `config.json` file:
-- `node > callback_address` should be set to the receiving address of your application - use `::ffff:127.0.0.1` if running on the same device and network interface
-- `node > callback_port` is the port which the HTTP server listens on - make sure your program listens on the same port number
-- `node > callback_target` is the additional HTTP path when the node sends requests - in most instances, this should simply be set as `/` (single forward slash)
+- `node/callback_address` should be set to the receiving address of your application - use `::ffff:127.0.0.1` if running on the same device and network interface
+- `node/callback_port` is the port which the HTTP server listens on - make sure your program listens on the same port number
+- `node/callback_target` is the additional HTTP path when the node sends requests - in most instances, this should simply be set as `/` (single forward slash)
 
 # How to use the library
 Use the `in.bigdolph.jnano.rpc.callback.server.BlockCallbackServer` class to configure the listening port (and binding address) of the HTTP server through its constructors.
