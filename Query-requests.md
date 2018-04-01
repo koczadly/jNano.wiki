@@ -55,7 +55,7 @@ The following RPC exceptions are automatically parsed:
   </tr>
   <tr>
     <td>RpcInvalidRequestJsonException</td>
-    <td>Thrown if the node was unable to parse the sent request (usually indicative of a Gson error)</td>
+    <td>Thrown if the node was unable to parse the sent request - this usually indicates that the expected request content has been changed</td>
   </tr>
   <tr>
     <td>RpcUnknownCommandException</td>
