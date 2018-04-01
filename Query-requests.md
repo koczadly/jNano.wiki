@@ -34,8 +34,12 @@ The following RPC exceptions are automatically parsed:
     <td>The default base RPC exception, thrown if there is an error with the query or node</td>
   </tr>
   <tr>
-    <td>RpcInvalidRequestArgumentException</td>
-    <td>Thrown if one of the given request arguments are invalid</td>
+    <td>RpcInvalidArgumentException</td>
+    <td>Thrown if one of the given request arguments are not valid</td>
+  </tr>
+  <tr>
+    <td>RpcEntityNotFoundException</td>
+    <td>Thrown if one of the referenced entities (eg. account, wallet, block hash) do not exist</td>
   </tr>
   <tr>
     <td>RpcWalletLockedException</td>
@@ -56,6 +60,10 @@ The following RPC exceptions are automatically parsed:
   <tr>
     <td>RpcUnknownCommandException</td>
     <td>Thrown if the node does not understand the request command</td>
+  </tr>
+  <tr>
+    <td>RpcInternalException</td>
+    <td>Thrown if the node encounters an internal error</td>
   </tr>
 </table>
 
