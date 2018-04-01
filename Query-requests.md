@@ -397,10 +397,10 @@ Node version: RaiBlocks 10.0
     <td></td>
   </tr>
   <tr>
-    <td rowspan="5"><code>block_create</code></td>
+    <td rowspan="6"><code>block_create</code></td>
     <td><i><sub>compute.sign.</sub>BlockCreateRequest</i></td>
-    <td rowspan="5"><sub></sub>BlockCreateResponse</td>
-    <td rowspan="5"><a href="#note-2">†2</a></td>
+    <td rowspan="6"><sub></sub>BlockCreateResponse</td>
+    <td rowspan="6"><a href="#note-2">†2</a></td>
   </tr>
   <tr>
     <td><sub>compute.sign.</sub>StateBlockCreateRequest</td>
