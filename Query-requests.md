@@ -473,7 +473,7 @@ Node version: RaiBlocks 10.0
   </tr>
   <tr>
     <td><code>representatives_online</code></td>
-    <td><sub>ledger.</sub>OnlineRepresentativesRequest</td>
+    <td><sub>network.</sub>OnlineRepresentativesRequest</td>
     <td><sub></sub>AccountsResponse</td>
     <td></td>
   </tr>
