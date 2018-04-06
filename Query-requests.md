@@ -472,6 +472,12 @@ Node version: RaiBlocks 10.0
     <td></td>
   </tr>
   <tr>
+    <td><code>representatives_online</code></td>
+    <td><sub>ledger.</sub>OnlineRepresentativesRequest</td>
+    <td><sub></sub>AccountsResponse</td>
+    <td></td>
+  </tr>
+  <tr>
     <td><code>wallet_representative</code></td>
     <td><sub>wallet.</sub>WalletFetchDefaultRepresentativeRequest</td>
     <td><sub></sub>AccountResponse</td>
@@ -580,6 +586,12 @@ Node version: RaiBlocks 10.0
     <td></td>
   </tr>
   <tr>
+    <td><code>wallet_add_watch</code></td>
+    <td><sub>wallet.</sub>WalletAddWatchAccountRequest</td>
+    <td><sub></sub>RpcResponse</td>
+    <td></td>
+  </tr>
+  <tr>
     <td><code>wallet_balance_total</code></td>
     <td><sub>wallet.</sub>WalletBalanceRequest</td>
     <td><sub></sub>BalanceResponse</td>
@@ -625,6 +637,12 @@ Node version: RaiBlocks 10.0
     <td><code>wallet_frontiers</code></td>
     <td><sub>wallet.</sub>WalletFetchFrontiersRequest</td>
     <td><sub></sub>AccountFrontiersResponse</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><code>wallet_ledger</code></td>
+    <td><sub>wallet.</sub>WalletLedgerAccountsRequest</td>
+    <td><sub></sub>LedgerAccountsResponse</td>
     <td></td>
   </tr>
   <tr>
