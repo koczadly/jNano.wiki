@@ -11,7 +11,7 @@ In order to make RPC requests, the external node needs to be correctly configure
 - `rpc/address` should be set to the network the RPC sever should bind to - for local IPv4 connections, use `::ffff:127.0.0.1`
 - `rpc/port` is the port which the RPC server binds to - default is 7076
 - `rpc/enable_control` needs to be set to `true` if you wish to use the control commands
-- `rpc/authorization_token` value should either be empty, or match the set authentication token value in your program
+- `rpc/authorization_token` value should either be empty, or match the set authorization token value in your program
 
 # How to use the library
 Use the `in.bigdolph.jnano.rpc.query.RpcQueryNode` class to specify a remote node which accepts RPC requests through the available constructors. To specify and configure a request, use one of the available pre-defined classes listed in the lookup table below.
@@ -47,7 +47,7 @@ The following RPC exceptions are automatically parsed:
   </tr>
   <tr>
     <td>RpcInvalidAuthTokenException</td>
-    <td>Thrown when the set authentication token doesn't match the node's</td>
+    <td>Thrown when the set authorization token doesn't match the node's</td>
   </tr>
   <tr>
     <td>RpcControlDisabledException</td>
