@@ -16,7 +16,7 @@ In order to make RPC requests, the external node needs to be correctly configure
 # How to use the library
 Use the `in.bigdolph.jnano.rpc.query.RpcQueryNode` class to specify a remote node which accepts RPC requests through the available constructors. To specify and configure a request, use one of the available pre-defined classes listed in the lookup table below.
 
-If you want to make a synchronous request (using the current thread), pass the request instance to the `processRequest` function, and the node's response will be returned as the suitable class or an RpcQueryException will be thrown.
+If you want to make a synchronous request (using the current thread), pass the request instance to the `processRequest` function, and the node's response will be returned as the suitable class or an RpcException will be thrown.
 
 To make asynchronous requests (using a separate thread), pass the request instance to the `processRequestAsync` function, 
 along with a QueryCallback instance for handling the response. Once the command has been processed by the remote node, the appropriate callback function will be called from the thread, where either the response or exception can be handled.
@@ -30,7 +30,7 @@ The following RPC exceptions are automatically parsed:
   </tr>
 
   <tr>
-    <td>RpcQueryException</td>
+    <td>RpcException</td>
     <td>The default base RPC exception, thrown if there is an error with the query or node</td>
   </tr>
   <tr>
@@ -86,7 +86,7 @@ try {
     
     //Output new account
     System.out.println("New account: " + response.getAccountAddress());
-} catch (RpcQueryException | IOException e) {
+} catch (RpcException | IOException e) {
     e.printStackTrace();
 }
 ```
@@ -125,7 +125,7 @@ class CallbackExample implements QueryCallback<NodeVersionResponse> {
     
     @Override
     public void onFailure(Exception ex) { //Called if there was an error when processing
-        if(ex instanceof RpcQueryException) { //Issue with the request or problem with node
+        if(ex instanceof RpcException) { //Issue with the request or problem with node
             System.out.println("RPC exception occured: " + ex.getMessage());
         }
         e.printStackTrace();
