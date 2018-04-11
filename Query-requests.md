@@ -58,6 +58,10 @@ The following RPC exceptions are automatically parsed:
     <td>Thrown if the node was unable to parse the sent request - this usually indicates that the expected request content has been changed</td>
   </tr>
   <tr>
+    <td>RpcInvalidResponseException</td>
+    <td>Thrown if the node returns an invalid JSON response</td>
+  </tr>
+  <tr>
     <td>RpcUnknownCommandException</td>
     <td>Thrown if the node does not understand the request command</td>
   </tr>
