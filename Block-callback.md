@@ -11,7 +11,7 @@ In order to utilise the block callback system, you will need to make the followi
 - `node/callback_target` is the additional HTTP path when the node sends requests - in most instances, this should simply be set as `/` (single forward slash)
 
 # How to use the library
-Use the `in.bigdolph.jnano.rpc.callback.server.BlockCallbackServer` class to configure the listening port (and binding address) of the HTTP server through its constructors.
+Use the `uk.oczadly.karl.jnano.rpc.callback.server.BlockCallbackServer` class to configure the listening port (and binding address) of the HTTP server through its constructors.
 
 You will also need to have a class which implements `BlockCallbackListener`, which will be called whenever a new block is received by the node. This listener class should have an instance registered to the server by using the `registerListener` method.
 
