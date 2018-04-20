@@ -14,7 +14,7 @@ In order to make RPC requests, the external node needs to be correctly configure
 - `rpc/authorization_token` value should either be empty, or match the set authorization token value in your program
 
 # How to use the library
-Use the `in.bigdolph.jnano.rpc.query.RpcQueryNode` class to specify a remote node which accepts RPC requests through the available constructors. To specify and configure a request, use one of the available pre-defined classes listed in the lookup table below.
+Use the `uk.oczadly.karl.jnano.rpc.query.RpcQueryNode` class to specify a remote node which accepts RPC requests through the available constructors. To specify and configure a request, use one of the available pre-defined classes listed in the lookup table below.
 
 If you want to make a synchronous request (using the current thread), pass the request instance to the `processRequest` function, and the node's response will be returned as the suitable class or an RpcException will be thrown.
 
