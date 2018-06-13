@@ -1,5 +1,5 @@
 # Introduction to query requests
-## What they do
+## What are they?
 A query request is simply a command which can be sent to the official Nano node through RPC commands. Requests can be used for changing the state of a node or it's configured wallets, or for obtaining information from it about its current status or retrieving the block details from the ledger.
 
 Requests are first serialized into the relevant JSON syntax and then sent over the HTTP protocol to the specified node address and port. From here the node will execute the command and feedback any necessary information as a response, which is then deserialized into the appropriate class.
@@ -190,7 +190,7 @@ Node version: RaiBlocks 10.0
   <tr>
     <td><code>account_history</code></td>
     <td><sub>ledger.</sub>AccountHistoryRequest</td>
-    <td><sub></sub>AccountHistoryResponse</td>
+    <td><sub></sub>BlocksResponse</td>
     <td></td>
   </tr>
   <tr>
@@ -274,7 +274,7 @@ Node version: RaiBlocks 10.0
   <tr>
     <td><code>blocks</code></td>
     <td><sub>ledger.</sub>BlocksRetrieveRequest</td>
-    <td><sub></sub>BlocksResponse</td>
+    <td><sub></sub>BlocksMapResponse</td>
     <td></td>
   </tr>
   <tr>
@@ -447,7 +447,7 @@ Node version: RaiBlocks 10.0
   </tr>
   <tr>
     <td><code>process</code></td>
-    <td><sub>ledger.</sub>BlockProcessRequest</td>
+    <td><sub>network.</sub>BlockProcessRequest</td>
     <td><sub></sub>BlockHashResponse</td>
     <td></td>
   </tr>
@@ -562,7 +562,7 @@ Node version: RaiBlocks 10.0
   <tr>
     <td><code>unchecked</code></td>
     <td><sub>ledger.</sub>BlockFetchUncheckedRequest</td>
-    <td><sub></sub>BlocksResponse</td>
+    <td><sub></sub>BlocksMapResponse</td>
     <td></td>
   </tr>
   <tr>
@@ -743,6 +743,24 @@ Node version: RaiBlocks 10.0
     <td><code>work_validate</code></td>
     <td><sub>compute.</sub>WorkValidateRequest</td>
     <td><sub></sub>ValidationResponse</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><code>confirmation_history</code></td>
+    <td><sub>network.</sub>ConfirmationHistoryRequest</td>
+    <td><sub></sub>ConfirmationHistoryResponse</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><code>block_confirm</code></td>
+    <td><sub>network.</sub>BlockConfirmRequest</td>
+    <td><sub></sub>RpcResponse</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><code>stats</code></td>
+    <td><sub>node.</sub>NodeStatisticsRequest</td>
+    <td><sub></sub>NodeStatisticsResponse</td>
     <td></td>
   </tr>
 </table>
