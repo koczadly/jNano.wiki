@@ -1,5 +1,4 @@
 # Introduction to query requests
-## What are they?
 A query request is simply a command which can be sent to the official Nano node through RPC commands. Requests can be used for changing the state of a node or it's configured wallets, or for obtaining information from it about its current status or retrieving the block details from the ledger.
 
 Requests are first serialized into the relevant JSON syntax and then sent over the HTTP protocol to the specified node address and port. From here the node will execute the command and feedback any necessary information as a response, which is then deserialized into the appropriate class.
@@ -82,11 +81,11 @@ try {
     RpcQueryNode node = new RpcQueryNode();
     
     //Construct the request (and pass query arguments)
-    AccountCreateRequest request = new AccountCreateRequest(
+    RequestAccountCreate request = new RequestAccountCreate(
         "B4ECF585D887B590907949C41F73BB11AA0BD4FD98563CC5D810EF26FAAD948E"); //Wallet ID argument
     
     //Send request to the node synchronously and retrieve response
-    AccountResponse response = node.processRequest(request);
+    ResponseAccount response = node.processRequest(request);
     
     //Output new account
     System.out.println("New account: " + response.getAccountAddress());
@@ -98,7 +97,7 @@ try {
 This gives the following response:
 
 ```text
-New account: xrb_34qjpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiz
+New account: nano_34qjpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiz
 ```
 
 ### Asynchronous queries
@@ -110,20 +109,20 @@ The following example code queries the version of the node's software and local 
 RpcQueryNode node = new RpcQueryNode();
 
 //Construct the request
-NodeVersionRequest request = new NodeVersionRequest();
+RequestVersion request = new RequestVersion();
 
-//Create the callback method (could also construct in-line anonymous class)
-QueryCallback<NodeVersionResponse> callback = new CallbackExample();
+//Create the callback instance (could also create an in-line anonymous class)
+QueryCallback<ResponseVersion> callback = new CallbackExample();
 
 //Send the request to the node (asynchronously)
 node.processRequestAsync(request, callback);
 ```
 
 ```java
-class CallbackExample implements QueryCallback<NodeVersionResponse> {
+class CallbackExample implements QueryCallback<ResponseVersion> {
     
     @Override
-    public void onResponse(NodeVersionResponse response) { //Called if the response is successful
+    public void onResponse(ResponseVersion response) { //Called if the response is successful
         System.out.println("Node version: " + response.getNodeVendor()); //Print the node version
     }
     
