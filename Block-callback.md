@@ -1,5 +1,4 @@
 # Introduction to block callbacks
-## What they do
 Block callbacks are a feature included in the official Nano node application which allow you to capture blocks as they enter the network in real-time, which can have a variety of different use cases such as checking for payments, monitoring the network transaction rate or providing additional services.
 
 The node sends notifies receivers through an HTTP request to the configured IP, port and target directory set. This library will open an elementary HTTP server, listen for new blocks from any connected nodes and then deconstruct the JSON into the relevant block classes, which are then broadcasted to the registered listener classes.
@@ -11,7 +10,7 @@ In order to utilise the block callback system, you will need to make the followi
 - `node/callback_target` is the additional HTTP path when the node sends requests - in most instances, this should simply be set as `/` (single forward slash)
 
 # How to use the library
-Use the `uk.oczadly.karl.jnano.rpc.callback.server.BlockCallbackServer` class to configure the listening port (and binding address) of the HTTP server through its constructors.
+Use the `BlockCallbackServer` class to configure the listening port (and binding address) of the HTTP server through its constructors.
 
 You will also need to have a class which implements `BlockCallbackListener`, which will be called whenever a new block is received by the node. This listener class should have an instance registered to the server by using the `registerListener` method.
 
@@ -37,9 +36,9 @@ The code demonstrated below defines a listener, which will print the block's inf
 class ExampleListener implements BlockCallbackListener {
 
     @Override
-    public void onNewBlock(BlockInfo block, String target, InetAddress node) {
+    public void onNewBlock(BlockData block, String target, InetAddress node) {
         System.out.println("New block received: " + block.getBlockHash()); //Outputs the block hash
-        System.out.println("Type: " + block.getBlock().getType().toString()); //Outputs block type
+        System.out.println("Type: " + block.getBlockContents().getType().toString()); //Outputs block type
         
         if(block.getTransactionalAmount() != null) { //Might be null if non-transactional (ie. change blocks)
             System.out.println("Value: " + block.getTransactionalAmount().toString()); //Outputs associated value
