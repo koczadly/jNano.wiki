@@ -13,14 +13,16 @@ In order to make RPC requests, the external node needs to be correctly configure
 - `rpc/authorization_token` value should either be empty, or match the set authorization token value in your program
 
 # How to use the library
-Use the `uk.oczadly.karl.jnano.rpc.query.RpcQueryNode` class to specify a remote node which accepts RPC requests through the available constructors. To specify and configure a request, use one of the available pre-defined classes listed in the lookup table below.
+Use the `uk.oczadly.karl.jnano.rpc.RpcQueryNode` class to specify a remote node which accepts RPC requests and handles all requests. Each instance represents a different node endpoint (ip/port), allowing your program to operate with multiple nodes if necessary. **If an IP address and port are not specified, then the library will default to using localhost on port 7076.**
 
-If you want to make a synchronous request (using the current thread), pass the request instance to the `processRequest` function, and the node's response will be returned as the suitable class or an RpcException will be thrown.
+To specify a request and parameters, use one of the available pre-defined classes listed in the lookup table at the bottom of this page, or create your own for unsupported operations or custom nodes.
 
-To make asynchronous requests (using a separate thread), pass the request instance to the `processRequestAsync` function, 
+**If you want to make a synchronous request** (using the current thread), pass the request instance to the `processRequest` function, and the node's response will be returned as the suitable class or an RpcException will be thrown.
+
+**To make asynchronous requests** (using a separate thread), pass the request instance to the `processRequestAsync` function, 
 along with a QueryCallback instance for handling the response. Once the command has been processed by the remote node, the appropriate callback function will be called from the thread, where either the response or exception can be handled.
 
-The following RPC exceptions are automatically parsed:
+The following RPC exceptions are automatically parsed and thrown:
 
 <table>
   <tr>
@@ -30,7 +32,7 @@ The following RPC exceptions are automatically parsed:
 
   <tr>
     <td>RpcException</td>
-    <td>The default base RPC exception, thrown if there is an error with the query or node</td>
+    <td>The default superclass RPC exception, thrown if there is an error with the query or node<br/><i>This base class may be thrown if the underlying exception category cannot be parsed.</i></td>
   </tr>
   <tr>
     <td>RpcInvalidArgumentException</td>
@@ -46,15 +48,15 @@ The following RPC exceptions are automatically parsed:
   </tr>
   <tr>
     <td>RpcInvalidAuthTokenException</td>
-    <td>Thrown when the set authorization token doesn't match the node's</td>
+    <td>Thrown when the set authorization token doesn't match what the node expects</td>
   </tr>
   <tr>
     <td>RpcControlDisabledException</td>
-    <td>Thrown when a request needs control access but it's disabled on the node</td>
+    <td>Thrown when a request needs control access (which isn't enabled on the node)<br><i>Refer to configuration section above to change this.</i></td>
   </tr>
   <tr>
     <td>RpcInvalidRequestJsonException</td>
-    <td>Thrown if the node was unable to parse the sent request - this usually indicates that the expected request content has been changed</td>
+    <td>Thrown if the node was unable to parse the sent request<br/><i>Ensure you are using the right version of jNano for the node</td>
   </tr>
   <tr>
     <td>RpcInvalidResponseException</td>
@@ -71,17 +73,6 @@ The following RPC exceptions are automatically parsed:
 </table>
 
 ## Examples
-### Creating and configuring the connection
-To communicate with the node, you need to create an instance of the `uk.oczadly.karl.jnano.rpc.RpcQueryNode` class, which will be used to send queries to. Each instance represents a different node endpoint (ip/port), allowing your program to operate with multiple nodes if necessary. **If an IP address and port are not specified, then the library will default to using localhost on port 7076.**
-
-The following constructors are available:
-* `new RpcQueryNode()` *(throws MalformedURLException)*
-* `new RpcQueryNode(String authToken)` *(throws MalformedURLException)*
-* `new RpcQueryNode(String address, int port)` *(throws MalformedURLException)*
-* `new RpcQueryNode(String address, int port, String authToken)` *(throws MalformedURLException)*
-* `new RpcQueryNode(URL address)`
-* `new RpcQueryNode(URL address, String authToken)`
-
 ### Synchronous queries (blocking)
 Interacting with the node, the ledger and its wallets is a relatively simple process.
 The following sample sends a request to the node to create a new account for the specified wallet ID.
