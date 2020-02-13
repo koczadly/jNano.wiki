@@ -143,3 +143,124 @@ This gives the following response output in the console:
 Node version: RaiBlocks 10.0
 ```
 
+## Lookup table
+Below is a list of possible request and response commands supported by jNano (accurate as of v2.0.0).
+
+Request classes are under the `uk.oczadly.karl.jnano.rpc.request.{category}.*` package, and response classes are under the `uk.oczadly.karl.jnano.rpc.response.*` package.
+
+Native command | Request class | Response class | Notes
+| --- | --- | --- | :---: |
+account_balance | RequestAccountBalance | ResponseBalance | 
+account_block_count | RequestAccountBlockCount | ResponseAccountBlockCount | 
+account_get | RequestAccountFromKey | ResponseAccount | 
+account_history | RequestAccountHistory | ResponseAccountHistory | 
+account_info | RequestAccountInfo | ResponseAccountInfo | 
+account_key | RequestAccountPublicKey | ResponseKey | 
+account_representative | RequestAccountRepresentative | ResponseAccount | 
+account_weight | RequestAccountWeight | ResponseAmount | 
+accounts_balances | RequestMultiAccountBalances | ResponseMultiAccountBalances | 
+accounts_frontiers | RequestMultiAccountFrontiers | ResponseMultiAccountFrontiers | 
+accounts_pending | RequestMultiAccountsPending | ResponseMultiAccountsPending | 
+active_difficulty | RequestActiveDifficulty | ResponseActiveDifficulty | 
+available_supply | RequestAvailableSupply | ResponseAmount | 
+block_account | RequestBlockAccount | ResponseAccount | 
+block_confirm | RequestBlockConfirm | ResponseSuccessful | 
+block_count | RequestBlockCount | ResponseBlockCount | 
+block_count_type | RequestBlockCountByType | ResponseBlockCountByType | 
+block_create | RequestBlockCreate | ResponseBlockCreate | 1
+block_hash | RequestBlockHash | ResponseBlockHash | 
+block_info | RequestBlockInfo | ResponseBlockInfo | 
+blocks | RequestMultiBlocks | ResponseBlocksMap | 
+blocks_info | RequestMultiBlocksInfo | ResponseMultiBlockInfo | 
+bootstrap | RequestBootstrap | ResponseSuccessful | 
+bootstrap_any | RequestBootstrapAny | ResponseSuccessful | 
+bootstrap_status | RequestBootstrapStatus | ResponseBootstrapStatus | 
+chain | RequestChain | ResponseBlockHashes | 
+confirmation_active | RequestConfirmationActive | ResponseBlockHashes | 
+confirmation_height_currently_processing | RequestConfirmationHeightProcessing | ResponseBlockHash | 
+confirmation_history | RequestConfirmationHistory | ResponseConfirmationHistory | 
+confirmation_info | RequestConfirmationInfo | ResponseConfirmationInfo | 
+confirmation_quorum | RequestConfirmationQuorum | ResponseConfirmationQuorum | 
+delegators | RequestDelegators | ResponseDelegators | 
+delegators_count | RequestDelegatorsCount | ResponseCount | 
+deterministic_key | RequestDeterministicKey | ResponseKeyPair | 
+frontier_count | RequestFrontierCount | ResponseCount | 
+frontiers | RequestFrontiers | ResponseMultiAccountFrontiers | 
+keepalive | RequestKeepAlive | ResponseSuccessful | 
+key_create | RequestKeyCreate | ResponseKeyPair | 
+key_expand | RequestKeyExpand | ResponseKeyPair | 
+ledger | RequestLedger | ResponseLedger | 
+peers | RequestPeers | ResponsePeers | 
+pending | RequestPending | ResponsePending | 
+pending_exists | RequestPendingExists | ResponseExists | 
+process | RequestProcess | ResponseBlockHash | 
+representatives | RequestRepresentatives | ResponseRepresentatives | 
+representatives_online | RequestRepresentativesOnline | ResponseOnlineRepresentatives | 
+republish | RequestRepublish | ResponseBlockHashes | 
+sign | RequestSign | ResponseSignature | 
+stop | RequestStop | ResponseSuccessful | 
+successors | RequestSuccessors | ResponseBlockHashes | 
+validate_account_number | RequestValidateAccount | ResponseValidation | 
+version | RequestVersion | ResponseVersion | 
+unchecked | RequestUnchecked | ResponseBlocksMap | 
+unchecked_clear | RequestUncheckedClear | ResponseSuccessful | 
+unchecked_get | RequestUncheckedGet | ResponseBlock | 
+unchecked_keys | RequestUncheckedKeys | ResponseUncheckedKeys | 
+unopened | RequestUnopened | ResponseUnopened | 
+uptime | RequestUptime | ResponseUptime | 
+work_cancel | RequestWorkCancel | ResponseSuccessful | 
+work_generate | RequestWorkGenerate | ResponseWork | 
+work_peer_add | RequestWorkPeerAdd | ResponseSuccessful | 
+work_peers | RequestWorkPeers | ResponseWorkPeers | 
+work_peers_clear | RequestWorkPeersClear | ResponseSuccessful | 
+work_validate | RequestWorkValidate | ResponseWorkValidation | 
+account_create | RequestAccountCreate | ResponseAccount | 
+account_list | RequestAccountList | ResponseAccounts | 
+account_move | RequestAccountsMove | ResponseAccountsMoved | 
+account_remove | RequestAccountRemove | ResponseSuccessful | 
+account_representative_set | RequestAccountRepresentativeSet | ResponseBlockHash | 
+accounts_create | RequestAccountsCreate | ResponseAccounts | 
+password_change | RequestPasswordChange | ResponseSuccessful | 
+password_enter | RequestPasswordEnter | ResponseValidation | 
+password_valid | RequestPasswordValid | ResponseValidation | 
+receive | RequestReceive | ResponseBlockHash | 
+receive_minimum | RequestReceiveMinimum | ResponseAmount | 
+receive_minimum_set | RequestReceiveMinimumSet | ResponseSuccessful | 
+search_pending | RequestSearchPending | ResponseSuccessful | 
+search_pending_all | RequestSearchPendingAll | ResponseSuccessful | 
+send | RequestSend | ResponseBlockHash | 
+wallet_add | RequestWalletAdd | ResponseAccount | 
+wallet_add_watch | RequestWalletAddWatch | ResponseSuccessful | 
+wallet_balances | RequestWalletBalances | ResponseMultiAccountBalances | 
+wallet_change_seed | RequestWalletChangeSeed | ResponseWalletChangeSeed | 
+wallet_contains | RequestWalletContains | ResponseExists | 
+wallet_create | RequestWalletCreate | ResponseWalletId | 
+wallet_destroy | RequestWalletDestroy | ResponseSuccessful | 
+wallet_export | RequestWalletExport | ResponseWalletExport | 
+wallet_frontiers | RequestWalletFrontiers | ResponseMultiAccountFrontiers | 
+wallet_history | RequestWalletHistory | ResponseWalletHistory | 
+wallet_info | RequestWalletInfo | ResponseWalletInfo | 
+wallet_ledger | RequestWalletLedger | ResponseLedger | 
+wallet_lock | RequestWalletLock | ResponseWalletLocked | 
+wallet_locked | RequestWalletLocked | ResponseWalletLocked | 
+wallet_pending | RequestWalletPending | ResponseWalletPending | 
+wallet_representative | RequestWalletRepresentative | ResponseAccount | 
+wallet_representative_set | RequestWalletRepresentativeSet | ResponseSuccessful | 
+wallet_republish | RequestWalletRepublish | ResponseBlockHashes | 
+wallet_work_get | RequestWalletWorkGet | ResponseWalletWork | 
+work_get | RequestWorkGet | ResponseWork | 
+work_set | RequestWorkSet | ResponseSuccessful | 
+krai_from_raw | ~~RequestConvertUnits~~ | ~~ResponseAmount~~ | 2
+krai_to_raw | ~~RequestConvertUnits~~ | ~~ResponseAmount~~ | 2
+mrai_from_raw | ~~RequestConvertUnits~~ | ~~ResponseAmount~~ | 2
+mrai_to_raw | ~~RequestConvertUnits~~ | ~~ResponseAmount~~ | 2
+rai_from_raw | ~~RequestConvertUnits~~ | ~~ResponseAmount~~ | 2
+rai_to_raw | ~~RequestConvertUnits~~ | ~~ResponseAmount~~ | 2
+bootstrap_lazy | RequestBootstrapLazy | ResponseSuccessful | 3
+node_id | RequestNodeId | ResponseNodeId | 3
+node_id_delete | RequestNodeIdDelete | ResponseSuccessful | 3
+
+### Notes:
+1. Only creation of state blocks is supported, use version 1.0.0 for classic SEND/RECEIVE/OPEN/CHANGE blocks.
+2. Deprecated (but still functional). Use of provided `CurrencyDivisor` utility class is preferred for unit conversions.
+3. Commands are flagged as debug-only, and are subject to change with future versions. No guarantee is provided on the future compatibility or availability of these commands.
