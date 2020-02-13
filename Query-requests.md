@@ -71,23 +71,34 @@ The following RPC exceptions are automatically parsed:
 </table>
 
 ## Examples
-### Synchronous queries
+### Creating and configuring the connection
+To communicate with the node, you need to create an instance of the `uk.oczadly.karl.jnano.rpc.RpcQueryNode` class, which will be used to send queries to. Each instance represents a different node endpoint (ip/port), allowing your program to operate with multiple nodes if necessary. **If an IP address and port are not specified, then the library will default to using localhost on port 7076.**
+
+The following constructors are available:
+* `new RpcQueryNode()` *(throws MalformedURLException)*
+* `new RpcQueryNode(String authToken)` *(throws MalformedURLException)*
+* `new RpcQueryNode(String address, int port)` *(throws MalformedURLException)*
+* `new RpcQueryNode(String address, int port, String authToken)` *(throws MalformedURLException)*
+* `new RpcQueryNode(URL address)`
+* `new RpcQueryNode(URL address, String authToken)`
+
+### Synchronous queries (blocking)
 Interacting with the node, the ledger and its wallets is a relatively simple process.
 The following sample sends a request to the node to create a new account for the specified wallet ID.
 
 ```java
 try {
-    //Initialize the node - defaults to 127.0.0.1:7076
+    // Configure a connection to localhost:7076
     RpcQueryNode node = new RpcQueryNode();
     
-    //Construct the request (and pass query arguments)
+    // Construct the request (and pass query arguments)
     RequestAccountCreate request = new RequestAccountCreate(
         "B4ECF585D887B590907949C41F73BB11AA0BD4FD98563CC5D810EF26FAAD948E"); //Wallet ID argument
     
-    //Send request to the node synchronously and retrieve response
+    // Send request to the node synchronously and retrieve response
     ResponseAccount response = node.processRequest(request);
     
-    //Output new account
+    // Output new account
     System.out.println("New account: " + response.getAccountAddress());
 } catch (RpcException | IOException e) {
     e.printStackTrace();
@@ -100,51 +111,45 @@ This gives the following response:
 New account: nano_34qjpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiz
 ```
 
-### Asynchronous queries
+### Asynchronous queries (non-blocking callbacks)
 You can also make asynchronous requests to the node, which will prevent the called thread from locking up by utilizing a thread pool and callbacks.
 The following example code queries the version of the node's software and local ledger, and prints it out to the console terminal.
 
 ```java
-//Initialize the node - defaults to 127.0.0.1:7076
+// Configure a connection to localhost:7076
 RpcQueryNode node = new RpcQueryNode();
 
-//Construct the request
+// Construct the request
 RequestVersion request = new RequestVersion();
 
-//Create the callback instance (could also create an in-line anonymous class)
-QueryCallback<ResponseVersion> callback = new CallbackExample();
-
-//Send the request to the node (asynchronously)
-node.processRequestAsync(request, callback);
-```
-
-```java
-class CallbackExample implements QueryCallback<ResponseVersion> {
-    
+// Create the callback instance (could also define as a separate class)
+QueryCallback<ResponseVersion> callback = new QueryCallback<ResponseVersion>() {
     @Override
-    public void onResponse(ResponseVersion response) { //Called if the response is successful
-        System.out.println("Node version: " + response.getNodeVendor()); //Print the node version
+    public void onResponse(ResponseVersion response) { // Called if the response is successful
+        System.out.println("Node version: " + response.getNodeVendor()); // Print the node version
     }
     
     @Override
-    public void onFailure(Exception ex) { //Called if there was an error when processing
-        if(ex instanceof RpcException) { //Issue with the request or problem with node
+    public void onFailure(Exception ex) { // Called if there was an error when processing the query
+        if(ex instanceof RpcException) { // Issue with the request or problem with node
             System.out.println("RPC exception occured: " + ex.getMessage());
         }
         e.printStackTrace();
     }
+};
 
-}
+// Send the request to the node (asynchronously)
+node.processRequestAsync(request, callback);
 ```
 
 This gives the following response output in the console:
 
 ```text
-Node version: RaiBlocks 10.0
+Node version: Nano 20.0
 ```
 
 ## Lookup table
-Below is a list of possible request and response commands supported by jNano (accurate as of v2.0.0).
+Below is a list of request and response commands currently supported by jNano (accurate as of v2.0.0).
 
 Request classes are under the `uk.oczadly.karl.jnano.rpc.request.{category}.*` package, and response classes are under the `uk.oczadly.karl.jnano.rpc.response.*` package.
 
