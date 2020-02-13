@@ -84,7 +84,7 @@ try {
     
     // Construct the request (and pass query arguments)
     RequestAccountCreate request = new RequestAccountCreate(
-        "B4ECF585D887B590907949C41F73BB11AA0BD4FD98563CC5D810EF26FAAD948E"); //Wallet ID argument
+        "B4ECF585D887B590907949C41F73BB11AA0BD4FD98563CC5D810EF26FAAD948E"); // Wallet ID
     
     // Send request to the node synchronously and retrieve response
     ResponseAccount response = node.processRequest(request);
@@ -96,7 +96,7 @@ try {
 }
 ```
 
-This gives the following response:
+This gives the following response output in the console:
 
 ```text
 New account: nano_34qjpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiz
