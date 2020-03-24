@@ -22,55 +22,6 @@ To specify a request and parameters, use one of the available pre-defined classe
 **To make asynchronous requests** (using a separate thread), pass the request instance to the `processRequestAsync` function, 
 along with a QueryCallback instance for handling the response. Once the command has been processed by the remote node, the appropriate callback function will be called from the thread, where either the response or exception can be handled.
 
-The following RPC exceptions are automatically parsed and thrown:
-
-<table>
-  <tr>
-    <th>Exception class</th>
-    <th>Description</th>
-  </tr>
-
-  <tr>
-    <td>RpcException</td>
-    <td>The default superclass RPC exception, thrown if there is an error with the query or node<br/><i>This base class may be thrown if the underlying exception category cannot be parsed.</i></td>
-  </tr>
-  <tr>
-    <td>RpcInvalidArgumentException</td>
-    <td>Thrown if one of the given request arguments are not valid</td>
-  </tr>
-  <tr>
-    <td>RpcEntityNotFoundException</td>
-    <td>Thrown if one of the referenced entities (eg. account, wallet, block hash) do not exist</td>
-  </tr>
-  <tr>
-    <td>RpcWalletLockedException</td>
-    <td>Thrown when a query needs access to a wallet which is locked</td>
-  </tr>
-  <tr>
-    <td>RpcInvalidAuthTokenException</td>
-    <td>Thrown when the set authorization token doesn't match what the node expects</td>
-  </tr>
-  <tr>
-    <td>RpcControlDisabledException</td>
-    <td>Thrown when a request needs control access (which isn't enabled on the node)<br><i>Refer to configuration section above to change this.</i></td>
-  </tr>
-  <tr>
-    <td>RpcInvalidRequestJsonException</td>
-    <td>Thrown if the node was unable to parse the sent request<br/><i>Ensure you are using the right version of jNano for the node</td>
-  </tr>
-  <tr>
-    <td>RpcInvalidResponseException</td>
-    <td>Thrown if the node returns an invalid JSON response</td>
-  </tr>
-  <tr>
-    <td>RpcUnknownCommandException</td>
-    <td>Thrown if the node does not understand the request command</td>
-  </tr>
-  <tr>
-    <td>RpcInternalException</td>
-    <td>Thrown if the node encounters an internal error</td>
-  </tr>
-</table>
 
 ## Examples
 ### Synchronous queries (blocking)
@@ -139,122 +90,138 @@ This gives the following response output in the console:
 Node version: Nano 20.0
 ```
 
-## Lookup table
-Below is a list of request and response commands currently supported by jNano (accurate as of v2.0.0).
+## Exceptions table
+The below table contains a list of supported RPC exceptions that are automatically parsed and thrown. While these can be helpful, the actual exception class thrown should not be relied upon for any critical components of your program due to inconsistencies in the error response from the node. In cases where the appropriate exception category cannot be parsed, the base `RpcException` class will be thrown.
 
-Request classes are under the `uk.oczadly.karl.jnano.rpc.request.{category}.*` package, and response classes are under the `uk.oczadly.karl.jnano.rpc.response.*` package.
+Exception class | Description
+| --- | --- |
+[RpcException](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcException.html) | The default superclass RPC exception, thrown if there is an error with the query or node.<br/>*This base class may be thrown if the underlying exception category cannot be parsed correctly.*
+[RpcInvalidArgumentException](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcInvalidArgumentException.html) | Thrown if one of the given request arguments are not valid.
+[RpcEntityNotFoundException](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcEntityNotFoundException.html) | Thrown if one of the referenced entities (eg. account, wallet, block hash) do not exist.
+[RpcWalletLockedException](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcWalletLockedException.html) | Thrown when a query needs access to a wallet which is currently locked.
+[RpcInvalidAuthTokenException](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcInvalidAuthTokenException.html) | Thrown when the set authorization token doesn't match the value that the node expects.<br>*This value should match the set token in the node's configuration.*
+[RpcControlDisabledException](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcControlDisabledException.html) | Thrown when a request needs control access (which isn't enabled on the node).<br>*Refer to configuration section above to change this.*
+[RpcInvalidRequestJsonException](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcInvalidRequestJsonException.html) | Thrown if the node was unable to parse the sent request.<br/>*Ensure you are using the right version of jNano for the node version you are using.*
+[RpcInvalidResponseException](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcInvalidResponseException.html) | Thrown if the node returns an invalid JSON response.<br/>*Ensure you are using the right version of jNano for the node version you are using.*
+[RpcUnknownCommandException](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcUnknownCommandException.html) | Thrown if the node does not understand the request command.<br/>*Ensure you are using the right version of jNano for the node version you are using.*
+[RpcInternalException](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcInternalException.html) | Thrown if the node encounters an internal error.
+
+## Command lookup table
+Below is a list of request and response commands currently supported by jNano (accurate as of v2.0.0). Request classes are under the `uk.oczadly.karl.jnano.rpc.request.{category}.*` package, and response classes are under the `uk.oczadly.karl.jnano.rpc.response.*` package.
+
+For more information on commands, view the [official Nano RPC documentation](https://docs.nano.org/commands/rpc-protocol/).
 
 Native command | Request class | Response class | Notes
 | --- | --- | --- | :---: |
-account_balance | RequestAccountBalance | ResponseBalance | 
-account_block_count | RequestAccountBlockCount | ResponseAccountBlockCount | 
-account_get | RequestAccountFromKey | ResponseAccount | 
-account_history | RequestAccountHistory | ResponseAccountHistory | 
-account_info | RequestAccountInfo | ResponseAccountInfo | 
-account_key | RequestAccountPublicKey | ResponseKey | 
-account_representative | RequestAccountRepresentative | ResponseAccount | 
-account_weight | RequestAccountWeight | ResponseAmount | 
-accounts_balances | RequestMultiAccountBalances | ResponseMultiAccountBalances | 
-accounts_frontiers | RequestMultiAccountFrontiers | ResponseMultiAccountFrontiers | 
-accounts_pending | RequestMultiAccountsPending | ResponseMultiAccountsPending | 
-active_difficulty | RequestActiveDifficulty | ResponseActiveDifficulty | 
-available_supply | RequestAvailableSupply | ResponseAmount | 
-block_account | RequestBlockAccount | ResponseAccount | 
-block_confirm | RequestBlockConfirm | ResponseSuccessful | 
-block_count | RequestBlockCount | ResponseBlockCount | 
-block_count_type | RequestBlockCountByType | ResponseBlockCountByType | 
-block_create | RequestBlockCreate | ResponseBlockCreate | 1
-block_hash | RequestBlockHash | ResponseBlockHash | 
-block_info | RequestBlockInfo | ResponseBlockInfo | 
-blocks | RequestMultiBlocks | ResponseBlocksMap | 
-blocks_info | RequestMultiBlocksInfo | ResponseMultiBlockInfo | 
-bootstrap | RequestBootstrap | ResponseSuccessful | 
-bootstrap_any | RequestBootstrapAny | ResponseSuccessful | 
-bootstrap_status | RequestBootstrapStatus | ResponseBootstrapStatus | 
-chain | RequestChain | ResponseBlockHashes | 
-confirmation_active | RequestConfirmationActive | ResponseBlockHashes | 
-confirmation_height_currently_processing | RequestConfirmationHeightProcessing | ResponseBlockHash | 
-confirmation_history | RequestConfirmationHistory | ResponseConfirmationHistory | 
-confirmation_info | RequestConfirmationInfo | ResponseConfirmationInfo | 
-confirmation_quorum | RequestConfirmationQuorum | ResponseConfirmationQuorum | 
-delegators | RequestDelegators | ResponseDelegators | 
-delegators_count | RequestDelegatorsCount | ResponseCount | 
-deterministic_key | RequestDeterministicKey | ResponseKeyPair | 
-frontier_count | RequestFrontierCount | ResponseCount | 
-frontiers | RequestFrontiers | ResponseMultiAccountFrontiers | 
-keepalive | RequestKeepAlive | ResponseSuccessful | 
-key_create | RequestKeyCreate | ResponseKeyPair | 
-key_expand | RequestKeyExpand | ResponseKeyPair | 
-ledger | RequestLedger | ResponseLedger | 
-peers | RequestPeers | ResponsePeers | 
-pending | RequestPending | ResponsePending | 
-pending_exists | RequestPendingExists | ResponseExists | 
-process | RequestProcess | ResponseBlockHash | 
-representatives | RequestRepresentatives | ResponseRepresentatives | 
-representatives_online | RequestRepresentativesOnline | ResponseOnlineRepresentatives | 
-republish | RequestRepublish | ResponseBlockHashes | 
-sign | RequestSign | ResponseSignature | 
-stop | RequestStop | ResponseSuccessful | 
-successors | RequestSuccessors | ResponseBlockHashes | 
-validate_account_number | RequestValidateAccount | ResponseValidation | 
-version | RequestVersion | ResponseVersion | 
-unchecked | RequestUnchecked | ResponseBlocksMap | 
-unchecked_clear | RequestUncheckedClear | ResponseSuccessful | 
-unchecked_get | RequestUncheckedGet | ResponseBlock | 
-unchecked_keys | RequestUncheckedKeys | ResponseUncheckedKeys | 
-unopened | RequestUnopened | ResponseUnopened | 
-uptime | RequestUptime | ResponseUptime | 
-work_cancel | RequestWorkCancel | ResponseSuccessful | 
-work_generate | RequestWorkGenerate | ResponseWork | 
-work_peer_add | RequestWorkPeerAdd | ResponseSuccessful | 
-work_peers | RequestWorkPeers | ResponseWorkPeers | 
-work_peers_clear | RequestWorkPeersClear | ResponseSuccessful | 
-work_validate | RequestWorkValidate | ResponseWorkValidation | 
-account_create | RequestAccountCreate | ResponseAccount | 
-account_list | RequestAccountList | ResponseAccounts | 
-account_move | RequestAccountsMove | ResponseAccountsMoved | 
-account_remove | RequestAccountRemove | ResponseSuccessful | 
-account_representative_set | RequestAccountRepresentativeSet | ResponseBlockHash | 
-accounts_create | RequestAccountsCreate | ResponseAccounts | 
-password_change | RequestPasswordChange | ResponseSuccessful | 
-password_enter | RequestPasswordEnter | ResponseValidation | 
-password_valid | RequestPasswordValid | ResponseValidation | 
-receive | RequestReceive | ResponseBlockHash | 
-receive_minimum | RequestReceiveMinimum | ResponseAmount | 
-receive_minimum_set | RequestReceiveMinimumSet | ResponseSuccessful | 
-search_pending | RequestSearchPending | ResponseSuccessful | 
-search_pending_all | RequestSearchPendingAll | ResponseSuccessful | 
-send | RequestSend | ResponseBlockHash | 
-wallet_add | RequestWalletAdd | ResponseAccount | 
-wallet_add_watch | RequestWalletAddWatch | ResponseSuccessful | 
-wallet_balances | RequestWalletBalances | ResponseMultiAccountBalances | 
-wallet_change_seed | RequestWalletChangeSeed | ResponseWalletChangeSeed | 
-wallet_contains | RequestWalletContains | ResponseExists | 
-wallet_create | RequestWalletCreate | ResponseWalletId | 
-wallet_destroy | RequestWalletDestroy | ResponseSuccessful | 
-wallet_export | RequestWalletExport | ResponseWalletExport | 
-wallet_frontiers | RequestWalletFrontiers | ResponseMultiAccountFrontiers | 
-wallet_history | RequestWalletHistory | ResponseWalletHistory | 
-wallet_info | RequestWalletInfo | ResponseWalletInfo | 
-wallet_ledger | RequestWalletLedger | ResponseLedger | 
-wallet_lock | RequestWalletLock | ResponseWalletLocked | 
-wallet_locked | RequestWalletLocked | ResponseWalletLocked | 
-wallet_pending | RequestWalletPending | ResponseWalletPending | 
-wallet_representative | RequestWalletRepresentative | ResponseAccount | 
-wallet_representative_set | RequestWalletRepresentativeSet | ResponseSuccessful | 
-wallet_republish | RequestWalletRepublish | ResponseBlockHashes | 
-wallet_work_get | RequestWalletWorkGet | ResponseWalletWork | 
-work_get | RequestWorkGet | ResponseWork | 
-work_set | RequestWorkSet | ResponseSuccessful | 
-krai_from_raw | ~~RequestConvertUnits~~ | ~~ResponseAmount~~ | 2
-krai_to_raw | ~~RequestConvertUnits~~ | ~~ResponseAmount~~ | 2
-mrai_from_raw | ~~RequestConvertUnits~~ | ~~ResponseAmount~~ | 2
-mrai_to_raw | ~~RequestConvertUnits~~ | ~~ResponseAmount~~ | 2
-rai_from_raw | ~~RequestConvertUnits~~ | ~~ResponseAmount~~ | 2
-rai_to_raw | ~~RequestConvertUnits~~ | ~~ResponseAmount~~ | 2
-bootstrap_lazy | RequestBootstrapLazy | ResponseSuccessful | 3
-node_id | RequestNodeId | ResponseNodeId | 3
-node_id_delete | RequestNodeIdDelete | ResponseSuccessful | 3
+[account_balance](https://docs.nano.org/commands/rpc-protocol/#account_balance) | [RequestAccountBalance](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestAccountBalance.html) | [ResponseBalance](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseBalance.html) | 
+[account_block_count](https://docs.nano.org/commands/rpc-protocol/#account_block_count) | [RequestAccountBlockCount](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestAccountBlockCount.html) | [ResponseAccountBlockCount](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAccountBlockCount.html) | 
+[account_get](https://docs.nano.org/commands/rpc-protocol/#account_get) | [RequestAccountFromKey](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestAccountFromKey.html) | [ResponseAccount](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAccount.html) | 
+[account_history](https://docs.nano.org/commands/rpc-protocol/#account_history) | [RequestAccountHistory](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestAccountHistory.html) | [ResponseAccountHistory](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAccountHistory.html) | 
+[account_info](https://docs.nano.org/commands/rpc-protocol/#account_info) | [RequestAccountInfo](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestAccountInfo.html) | [ResponseAccountInfo](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAccountInfo.html) | 
+[account_key](https://docs.nano.org/commands/rpc-protocol/#account_key) | [RequestAccountPublicKey](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestAccountPublicKey.html) | [ResponseKey](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseKey.html) | 
+[account_representative](https://docs.nano.org/commands/rpc-protocol/#account_representative) | [RequestAccountRepresentative](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestAccountRepresentative.html) | [ResponseAccount](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAccount.html) | 
+[account_weight](https://docs.nano.org/commands/rpc-protocol/#account_weight) | [RequestAccountWeight](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestAccountWeight.html) | [ResponseAmount](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAmount.html) | 
+[accounts_balances](https://docs.nano.org/commands/rpc-protocol/#accounts_balances) | [RequestMultiAccountBalances](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestMultiAccountBalances.html) | [ResponseMultiAccountBalances](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseMultiAccountBalances.html) | 
+[accounts_frontiers](https://docs.nano.org/commands/rpc-protocol/#accounts_frontiers) | [RequestMultiAccountFrontiers](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestMultiAccountFrontiers.html) | [ResponseMultiAccountFrontiers](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseMultiAccountFrontiers.html) | 
+[accounts_pending](https://docs.nano.org/commands/rpc-protocol/#accounts_pending) | [RequestMultiAccountsPending](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestMultiAccountsPending.html) | [ResponseMultiAccountsPending](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseMultiAccountsPending.html) | 
+[active_difficulty](https://docs.nano.org/commands/rpc-protocol/#active_difficulty) | [RequestActiveDifficulty](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestActiveDifficulty.html) | [ResponseActiveDifficulty](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseActiveDifficulty.html) | 
+[available_supply](https://docs.nano.org/commands/rpc-protocol/#available_supply) | [RequestAvailableSupply](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestAvailableSupply.html) | [ResponseAmount](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAmount.html) | 
+[block_account](https://docs.nano.org/commands/rpc-protocol/#block_account) | [RequestBlockAccount](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestBlockAccount.html) | [ResponseAccount](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAccount.html) | 
+[block_confirm](https://docs.nano.org/commands/rpc-protocol/#block_confirm) | [RequestBlockConfirm](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestBlockConfirm.html) | [ResponseSuccessful](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html) | 
+[block_count](https://docs.nano.org/commands/rpc-protocol/#block_count) | [RequestBlockCount](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestBlockCount.html) | [ResponseBlockCount](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseBlockCount.html) | 
+[block_count_type](https://docs.nano.org/commands/rpc-protocol/#block_count_type) | [RequestBlockCountByType](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestBlockCountByType.html) | [ResponseBlockCountByType](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseBlockCountByType.html) | 
+[block_create](https://docs.nano.org/commands/rpc-protocol/#block_create) | [RequestBlockCreate](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestBlockCreate.html) | [ResponseBlockCreate](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseBlockCreate.html) | 1
+[block_hash](https://docs.nano.org/commands/rpc-protocol/#block_hash) | [RequestBlockHash](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestBlockHash.html) | [ResponseBlockHash](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseBlockHash.html) | 
+[block_info](https://docs.nano.org/commands/rpc-protocol/#block_info) | [RequestBlockInfo](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestBlockInfo.html) | [ResponseBlockInfo](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseBlockInfo.html) | 
+[blocks](https://docs.nano.org/commands/rpc-protocol/#blocks) | [RequestMultiBlocks](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestMultiBlocks.html) | [ResponseBlocksMap](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseBlocksMap.html) | 
+[blocks_info](https://docs.nano.org/commands/rpc-protocol/#blocks_info) | [RequestMultiBlocksInfo](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestMultiBlocksInfo.html) | [ResponseMultiBlockInfo](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseMultiBlockInfo.html) | 
+[bootstrap](https://docs.nano.org/commands/rpc-protocol/#bootstrap) | [RequestBootstrap](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestBootstrap.html) | [ResponseSuccessful](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html) | 
+[bootstrap_any](https://docs.nano.org/commands/rpc-protocol/#bootstrap_any) | [RequestBootstrapAny](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestBootstrapAny.html) | [ResponseSuccessful](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html) | 
+[bootstrap_status](https://docs.nano.org/commands/rpc-protocol/#bootstrap_status) | [RequestBootstrapStatus](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestBootstrapStatus.html) | [ResponseBootstrapStatus](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseBootstrapStatus.html) | 
+[chain](https://docs.nano.org/commands/rpc-protocol/#chain) | [RequestChain](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestChain.html) | [ResponseBlockHashes](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseBlockHashes.html) | 
+[confirmation_active](https://docs.nano.org/commands/rpc-protocol/#confirmation_active) | [RequestConfirmationActive](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestConfirmationActive.html) | [ResponseBlockHashes](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseBlockHashes.html) | 
+[confirmation_height_currently_processing](https://docs.nano.org/commands/rpc-protocol/#confirmation_height_currently_processing) | [RequestConfirmationHeightProcessing](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestConfirmationHeightProcessing.html) | [ResponseBlockHash](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseBlockHash.html) | 
+[confirmation_history](https://docs.nano.org/commands/rpc-protocol/#confirmation_history) | [RequestConfirmationHistory](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestConfirmationHistory.html) | [ResponseConfirmationHistory](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseConfirmationHistory.html) | 
+[confirmation_info](https://docs.nano.org/commands/rpc-protocol/#confirmation_info) | [RequestConfirmationInfo](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestConfirmationInfo.html) | [ResponseConfirmationInfo](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseConfirmationInfo.html) | 
+[confirmation_quorum](https://docs.nano.org/commands/rpc-protocol/#confirmation_quorum) | [RequestConfirmationQuorum](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestConfirmationQuorum.html) | [ResponseConfirmationQuorum](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseConfirmationQuorum.html) | 
+[delegators](https://docs.nano.org/commands/rpc-protocol/#delegators) | [RequestDelegators](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestDelegators.html) | [ResponseDelegators](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseDelegators.html) | 
+[delegators_count](https://docs.nano.org/commands/rpc-protocol/#delegators_count) | [RequestDelegatorsCount](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestDelegatorsCount.html) | [ResponseCount](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseCount.html) | 
+[deterministic_key](https://docs.nano.org/commands/rpc-protocol/#deterministic_key) | [RequestDeterministicKey](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestDeterministicKey.html) | [ResponseKeyPair](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseKeyPair.html) | 
+[frontier_count](https://docs.nano.org/commands/rpc-protocol/#frontier_count) | [RequestFrontierCount](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestFrontierCount.html) | [ResponseCount](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseCount.html) | 
+[frontiers](https://docs.nano.org/commands/rpc-protocol/#frontiers) | [RequestFrontiers](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestFrontiers.html) | [ResponseMultiAccountFrontiers](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseMultiAccountFrontiers.html) | 
+[keepalive](https://docs.nano.org/commands/rpc-protocol/#keepalive) | [RequestKeepAlive](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestKeepAlive.html) | [ResponseSuccessful](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html) | 
+[key_create](https://docs.nano.org/commands/rpc-protocol/#key_create) | [RequestKeyCreate](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestKeyCreate.html) | [ResponseKeyPair](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseKeyPair.html) | 
+[key_expand](https://docs.nano.org/commands/rpc-protocol/#key_expand) | [RequestKeyExpand](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestKeyExpand.html) | [ResponseKeyPair](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseKeyPair.html) | 
+[ledger](https://docs.nano.org/commands/rpc-protocol/#ledger) | [RequestLedger](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestLedger.html) | [ResponseLedger](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseLedger.html) | 
+[peers](https://docs.nano.org/commands/rpc-protocol/#peers) | [RequestPeers](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestPeers.html) | [ResponsePeers](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponsePeers.html) | 
+[pending](https://docs.nano.org/commands/rpc-protocol/#pending) | [RequestPending](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestPending.html) | [ResponsePending](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponsePending.html) | 
+[pending_exists](https://docs.nano.org/commands/rpc-protocol/#pending_exists) | [RequestPendingExists](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestPendingExists.html) | [ResponseExists](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseExists.html) | 
+[process](https://docs.nano.org/commands/rpc-protocol/#process) | [RequestProcess](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestProcess.html) | [ResponseBlockHash](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseBlockHash.html) | 
+[representatives](https://docs.nano.org/commands/rpc-protocol/#representatives) | [RequestRepresentatives](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestRepresentatives.html) | [ResponseRepresentatives](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseRepresentatives.html) | 
+[representatives_online](https://docs.nano.org/commands/rpc-protocol/#representatives_online) | [RequestRepresentativesOnline](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestRepresentativesOnline.html) | [ResponseOnlineRepresentatives](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseOnlineRepresentatives.html) | 
+[republish](https://docs.nano.org/commands/rpc-protocol/#republish) | [RequestRepublish](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestRepublish.html) | [ResponseBlockHashes](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseBlockHashes.html) | 
+[sign](https://docs.nano.org/commands/rpc-protocol/#sign) | [RequestSign](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestSign.html) | [ResponseSignature](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSignature.html) | 
+[stop](https://docs.nano.org/commands/rpc-protocol/#stop) | [RequestStop](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestStop.html) | [ResponseSuccessful](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html) | 
+[successors](https://docs.nano.org/commands/rpc-protocol/#successors) | [RequestSuccessors](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestSuccessors.html) | [ResponseBlockHashes](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseBlockHashes.html) | 
+[validate_account_number](https://docs.nano.org/commands/rpc-protocol/#validate_account_number) | [RequestValidateAccount](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestValidateAccount.html) | [ResponseValidation](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseValidation.html) | 
+[version](https://docs.nano.org/commands/rpc-protocol/#version) | [RequestVersion](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestVersion.html) | [ResponseVersion](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseVersion.html) | 
+[unchecked](https://docs.nano.org/commands/rpc-protocol/#unchecked) | [RequestUnchecked](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestUnchecked.html) | [ResponseBlocksMap](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseBlocksMap.html) | 
+[unchecked_clear](https://docs.nano.org/commands/rpc-protocol/#unchecked_clear) | [RequestUncheckedClear](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestUncheckedClear.html) | [ResponseSuccessful](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html) | 
+[unchecked_get](https://docs.nano.org/commands/rpc-protocol/#unchecked_get) | [RequestUncheckedGet](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestUncheckedGet.html) | [ResponseBlock](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseBlock.html) | 
+[unchecked_keys](https://docs.nano.org/commands/rpc-protocol/#unchecked_keys) | [RequestUncheckedKeys](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestUncheckedKeys.html) | [ResponseUncheckedKeys](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseUncheckedKeys.html) | 
+[unopened](https://docs.nano.org/commands/rpc-protocol/#unopened) | [RequestUnopened](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestUnopened.html) | [ResponseUnopened](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseUnopened.html) | 
+[uptime](https://docs.nano.org/commands/rpc-protocol/#uptime) | [RequestUptime](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestUptime.html) | [ResponseUptime](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseUptime.html) | 
+[work_cancel](https://docs.nano.org/commands/rpc-protocol/#work_cancel) | [RequestWorkCancel](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestWorkCancel.html) | [ResponseSuccessful](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html) | 
+[work_generate](https://docs.nano.org/commands/rpc-protocol/#work_generate) | [RequestWorkGenerate](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestWorkGenerate.html) | [ResponseWork](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseWork.html) | 
+[work_peer_add](https://docs.nano.org/commands/rpc-protocol/#work_peer_add) | [RequestWorkPeerAdd](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestWorkPeerAdd.html) | [ResponseSuccessful](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html) | 
+[work_peers](https://docs.nano.org/commands/rpc-protocol/#work_peers) | [RequestWorkPeers](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestWorkPeers.html) | [ResponseWorkPeers](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseWorkPeers.html) | 
+[work_peers_clear](https://docs.nano.org/commands/rpc-protocol/#work_peers_clear) | [RequestWorkPeersClear](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestWorkPeersClear.html) | [ResponseSuccessful](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html) | 
+[work_validate](https://docs.nano.org/commands/rpc-protocol/#work_validate) | [RequestWorkValidate](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestWorkValidate.html) | [ResponseWorkValidation](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseWorkValidation.html) | 
+[account_create](https://docs.nano.org/commands/rpc-protocol/#account_create) | [RequestAccountCreate](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestAccountCreate.html) | [ResponseAccount](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAccount.html) | 
+[account_list](https://docs.nano.org/commands/rpc-protocol/#account_list) | [RequestAccountList](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestAccountList.html) | [ResponseAccounts](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAccounts.html) | 
+[account_move](https://docs.nano.org/commands/rpc-protocol/#account_move) | [RequestAccountsMove](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestAccountsMove.html) | [ResponseAccountsMoved](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAccountsMoved.html) | 
+[account_remove](https://docs.nano.org/commands/rpc-protocol/#account_remove) | [RequestAccountRemove](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestAccountRemove.html) | [ResponseSuccessful](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html) | 
+[account_representative_set](https://docs.nano.org/commands/rpc-protocol/#account_representative_set) | [RequestAccountRepresentativeSet](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestAccountRepresentativeSet.html) | [ResponseBlockHash](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseBlockHash.html) | 
+[accounts_create](https://docs.nano.org/commands/rpc-protocol/#accounts_create) | [RequestAccountsCreate](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestAccountsCreate.html) | [ResponseAccounts](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAccounts.html) | 
+[password_change](https://docs.nano.org/commands/rpc-protocol/#password_change) | [RequestPasswordChange](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestPasswordChange.html) | [ResponseSuccessful](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html) | 
+[password_enter](https://docs.nano.org/commands/rpc-protocol/#password_enter) | [RequestPasswordEnter](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestPasswordEnter.html) | [ResponseValidation](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseValidation.html) | 
+[password_valid](https://docs.nano.org/commands/rpc-protocol/#password_valid) | [RequestPasswordValid](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestPasswordValid.html) | [ResponseValidation](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseValidation.html) | 
+[receive](https://docs.nano.org/commands/rpc-protocol/#receive) | [RequestReceive](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestReceive.html) | [ResponseBlockHash](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseBlockHash.html) | 
+[receive_minimum](https://docs.nano.org/commands/rpc-protocol/#receive_minimum) | [RequestReceiveMinimum](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestReceiveMinimum.html) | [ResponseAmount](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAmount.html) | 
+[receive_minimum_set](https://docs.nano.org/commands/rpc-protocol/#receive_minimum_set) | [RequestReceiveMinimumSet](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestReceiveMinimumSet.html) | [ResponseSuccessful](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html) | 
+[search_pending](https://docs.nano.org/commands/rpc-protocol/#search_pending) | [RequestSearchPending](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestSearchPending.html) | [ResponseSuccessful](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html) | 
+[search_pending_all](https://docs.nano.org/commands/rpc-protocol/#search_pending_all) | [RequestSearchPendingAll](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestSearchPendingAll.html) | [ResponseSuccessful](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html) | 
+[send](https://docs.nano.org/commands/rpc-protocol/#send) | [RequestSend](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestSend.html) | [ResponseBlockHash](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseBlockHash.html) | 
+[wallet_add](https://docs.nano.org/commands/rpc-protocol/#wallet_add) | [RequestWalletAdd](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWalletAdd.html) | [ResponseAccount](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAccount.html) | 
+[wallet_add_watch](https://docs.nano.org/commands/rpc-protocol/#wallet_add_watch) | [RequestWalletAddWatch](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWalletAddWatch.html) | [ResponseSuccessful](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html) | 
+[wallet_balances](https://docs.nano.org/commands/rpc-protocol/#wallet_balances) | [RequestWalletBalances](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWalletBalances.html) | [ResponseMultiAccountBalances](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseMultiAccountBalances.html) | 
+[wallet_change_seed](https://docs.nano.org/commands/rpc-protocol/#wallet_change_seed) | [RequestWalletChangeSeed](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWalletChangeSeed.html) | [ResponseWalletChangeSeed](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseWalletChangeSeed.html) | 
+[wallet_contains](https://docs.nano.org/commands/rpc-protocol/#wallet_contains) | [RequestWalletContains](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWalletContains.html) | [ResponseExists](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseExists.html) | 
+[wallet_create](https://docs.nano.org/commands/rpc-protocol/#wallet_create) | [RequestWalletCreate](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWalletCreate.html) | [ResponseWalletId](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseWalletId.html) | 
+[wallet_destroy](https://docs.nano.org/commands/rpc-protocol/#wallet_destroy) | [RequestWalletDestroy](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWalletDestroy.html) | [ResponseSuccessful](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html) | 
+[wallet_export](https://docs.nano.org/commands/rpc-protocol/#wallet_export) | [RequestWalletExport](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWalletExport.html) | [ResponseWalletExport](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseWalletExport.html) | 
+[wallet_frontiers](https://docs.nano.org/commands/rpc-protocol/#wallet_frontiers) | [RequestWalletFrontiers](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWalletFrontiers.html) | [ResponseMultiAccountFrontiers](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseMultiAccountFrontiers.html) | 
+[wallet_history](https://docs.nano.org/commands/rpc-protocol/#wallet_history) | [RequestWalletHistory](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWalletHistory.html) | [ResponseWalletHistory](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseWalletHistory.html) | 
+[wallet_info](https://docs.nano.org/commands/rpc-protocol/#wallet_info) | [RequestWalletInfo](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWalletInfo.html) | [ResponseWalletInfo](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseWalletInfo.html) | 
+[wallet_ledger](https://docs.nano.org/commands/rpc-protocol/#wallet_ledger) | [RequestWalletLedger](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWalletLedger.html) | [ResponseLedger](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseLedger.html) | 
+[wallet_lock](https://docs.nano.org/commands/rpc-protocol/#wallet_lock) | [RequestWalletLock](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWalletLock.html) | [ResponseWalletLocked](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseWalletLocked.html) | 
+[wallet_locked](https://docs.nano.org/commands/rpc-protocol/#wallet_locked) | [RequestWalletLocked](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWalletLocked.html) | [ResponseWalletLocked](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseWalletLocked.html) | 
+[wallet_pending](https://docs.nano.org/commands/rpc-protocol/#wallet_pending) | [RequestWalletPending](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWalletPending.html) | [ResponseWalletPending](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseWalletPending.html) | 
+[wallet_representative](https://docs.nano.org/commands/rpc-protocol/#wallet_representative) | [RequestWalletRepresentative](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWalletRepresentative.html) | [ResponseAccount](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAccount.html) | 
+[wallet_representative_set](https://docs.nano.org/commands/rpc-protocol/#wallet_representative_set) | [RequestWalletRepresentativeSet](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWalletRepresentativeSet.html) | [ResponseSuccessful](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html) | 
+[wallet_republish](https://docs.nano.org/commands/rpc-protocol/#wallet_republish) | [RequestWalletRepublish](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWalletRepublish.html) | [ResponseBlockHashes](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseBlockHashes.html) | 
+[wallet_work_get](https://docs.nano.org/commands/rpc-protocol/#wallet_work_get) | [RequestWalletWorkGet](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWalletWorkGet.html) | [ResponseWalletWork](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseWalletWork.html) | 
+[work_get](https://docs.nano.org/commands/rpc-protocol/#work_get) | [RequestWorkGet](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWorkGet.html) | [ResponseWork](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseWork.html) | 
+[work_set](https://docs.nano.org/commands/rpc-protocol/#work_set) | [RequestWorkSet](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWorkSet.html) | [ResponseSuccessful](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html) | 
+[krai_from_raw](https://docs.nano.org/commands/rpc-protocol/#krai_from_raw) | [~~RequestConvertUnits~~](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/conversion/RequestConvertUnits.html) | [~~ResponseAmount~~](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAmount.html) | 2
+[krai_to_raw](https://docs.nano.org/commands/rpc-protocol/#krai_to_raw) | [~~RequestConvertUnits~~](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/conversion/RequestConvertUnits.html) | [~~ResponseAmount~~](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAmount.html) | 2
+[mrai_from_raw](https://docs.nano.org/commands/rpc-protocol/#mrai_from_raw) | [~~RequestConvertUnits~~](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/conversion/RequestConvertUnits.html) | [~~ResponseAmount~~](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAmount.html) | 2
+[mrai_to_raw](https://docs.nano.org/commands/rpc-protocol/#mrai_to_raw) | [~~RequestConvertUnits~~](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/conversion/RequestConvertUnits.html) | [~~ResponseAmount~~](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAmount.html) | 2
+[rai_from_raw](https://docs.nano.org/commands/rpc-protocol/#rai_from_raw) | [~~RequestConvertUnits~~](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/conversion/RequestConvertUnits.html) | [~~ResponseAmount~~](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAmount.html) | 2
+[rai_to_raw](https://docs.nano.org/commands/rpc-protocol/#rai_to_raw) | [~~RequestConvertUnits~~](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/conversion/RequestConvertUnits.html) | [~~ResponseAmount~~](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAmount.html) | 2
+[bootstrap_lazy](https://docs.nano.org/commands/rpc-protocol/#bootstrap_lazy) | [RequestBootstrapLazy](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestBootstrapLazy.html) | [ResponseSuccessful](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html) | 3
+[node_id](https://docs.nano.org/commands/rpc-protocol/#node_id) | [RequestNodeId](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestNodeId.html) | [ResponseNodeId](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseNodeId.html) | 3
+[node_id_delete](https://docs.nano.org/commands/rpc-protocol/#node_id_delete) | [RequestNodeIdDelete](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestNodeIdDelete.html) | [ResponseSuccessful](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html) | 3
 
 ### Notes:
 1. Only creation of state blocks is supported, use version 1.0.0 for classic SEND/RECEIVE/OPEN/CHANGE blocks.
