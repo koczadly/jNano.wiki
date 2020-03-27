@@ -20,8 +20,7 @@ To specify a request and parameters, use one of the available pre-defined classe
 **If you want to make a synchronous request** (using the current thread), pass the request instance to the `processRequest` function, and the node's response will be returned as the suitable class or an RpcException will be thrown.
 
 **To make asynchronous requests** (using a separate thread), pass the request instance to the `processRequestAsync` function, 
-along with a QueryCallback instance for handling the response. Once the command has been processed by the remote node, the appropriate callback function will be called from the thread, where either the response or exception can be handled.
-
+along with a QueryCallback instance for handling the response. Once the command has been processed by the remote node, the appropriate callback function will be called from the thread, where either the response or exception can be handled. Alternatively (or in conjunction), you can utilise the `Future` object returned by the async method(s) for retrieving responses, checking the status of the requests, or cancelling queued requests.
 
 ## Examples
 ### Synchronous queries (blocking)
