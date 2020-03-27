@@ -75,7 +75,7 @@ QueryCallback<ResponseVersion> callback = new QueryCallback<ResponseVersion>() {
         if(ex instanceof RpcException) { // Issue with the request or problem with node
             System.out.println("RPC exception occured: " + ex.getMessage());
         }
-        e.printStackTrace();
+        ex.printStackTrace();
     }
 };
 
@@ -87,6 +87,13 @@ This gives the following response output in the console:
 
 ```text
 Node version: Nano 20.0
+```
+
+You can also retrieve a `Future` object from the call, like so:
+```java
+Future<ResponseVersion> futureVer = node.processRequestAsync(new RequestVersion());
+// ...
+ResponseVersion ver = futureVer.get();
 ```
 
 ## Exceptions table
