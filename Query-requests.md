@@ -4,6 +4,8 @@ A query request is simply a command which can be sent to the official Nano node 
 Requests are first serialized into the relevant JSON syntax and then sent over the HTTP protocol to the specified node address and port. From here the node will execute the command and feedback any necessary information as a response, which is then deserialized into the appropriate class.
 
 ## Node configuration
+***Note:** this section may be outdated, as the configurations have been replaced in V19*
+
 In order to make RPC requests, the external node needs to be correctly configured to accept and listen for them. To do this, you will need to open the `config.json` file in the nodes local working directory and make the following changes:
 
 - `rpc_enable` must be set to `true` in order for the node to accept RPC commands
