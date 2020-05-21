@@ -34,24 +34,27 @@ try {
     // Configure a connection to localhost:7076
     RpcQueryNode node = new RpcQueryNode();
     
-    // Construct the request (and pass query arguments)
-    RequestAccountCreate request = new RequestAccountCreate(
-        "B4ECF585D887B590907949C41F73BB11AA0BD4FD98563CC5D810EF26FAAD948E"); // Wallet ID
+    // Create request (using deterministic_key) and assign arguments (seed and index)
+    RequestDeterministicKey req = new RequestDeterministicKey("B717EE137F867E2EF8045798B8B341FE04D45A7B12243F765ECF88771E9A2927", 0);
     
-    // Send request to the node synchronously and retrieve response
-    ResponseAccount response = node.processRequest(request);
+    // Process request and obtain result
+    ResponseKeyPair response = node.processRequest(req);
     
-    // Output new account
-    System.out.println("New account: " + response.getAccountAddress());
+    // Print response information
+    System.out.println("Address: " + response.getAccountAddress());
+    System.out.println("Public key: " + response.getPublicKey());
+    System.out.println("Private key: " + response.getPrivateKey());
 } catch (RpcException | IOException e) {
     e.printStackTrace();
 }
 ```
 
-This gives the following response output in the console:
+This outputs the following text to the console:
 
 ```text
-New account: nano_34qjpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiz
+Address: nano_3j83njoont4u11cqmfw8h6x17eckh97kabqwytwka4mp4qw8o9c8kjf58fff
+Public key: C4C1A46B5A685B001579B786793A02B15279CB2426FCF6B9240A7615F86A9D46
+Private key: 4DA79354AE4099D47D5F424E145131219B3FE58D957BFF03A0508B136AF9A34D
 ```
 
 ### Asynchronous queries (non-blocking callbacks)
@@ -93,9 +96,14 @@ Node version: Nano 20.0
 
 You can also retrieve a `Future` object from the call, like so:
 ```java
-Future<ResponseVersion> futureVer = node.processRequestAsync(new RequestVersion());
-// ...
-ResponseVersion ver = futureVer.get();
+Future<ResponseVersion> futureResponse = node.processRequestAsync(new RequestVersion());
+
+// ... elsewhere in your program ...
+
+if(futureResponse.isDone()) {
+    ResponseVersion ver = futureResponse.get();
+    System.out.println("Node version: " + ver.getNodeVendor());
+}
 ```
 
 ## Exceptions table
@@ -234,5 +242,5 @@ Native command | Request class | Response class | Notes
 
 ### Notes:
 1. Only creation of state blocks is supported, use version 1.0.0 for classic SEND/RECEIVE/OPEN/CHANGE blocks.
-2. Deprecated (but still functional). Use of provided `CurrencyDivisor` utility class is preferred for unit conversions.
+2. Deprecated (but still functional). Use of provided [CurrencyDivisor](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/CurrencyDivisor.html) utility class is preferred for unit conversions.
 3. Commands are flagged as debug-only, and are subject to change with future versions. No guarantee is provided on the future compatibility or availability of these commands.
