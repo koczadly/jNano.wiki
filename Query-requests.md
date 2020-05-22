@@ -70,21 +70,21 @@ RequestAccountBalance request = new RequestAccountBalance("nano_34qjpc8t1u6wnb58
 
 // Process the request and define callback as anonymous class
 node.processRequestAsync(request, new QueryCallback<>() {
-	@Override
-	public void onResponse(RequestAccountBalance request, ResponseBalance response) {
-		// Print the balance
-		System.out.println("Account balance: " + response.getTotal());
-	}
-
-	@Override
-	public void onFailure(RequestAccountBalance request, IOException ex) {
-		System.out.println("IO exception occured with connection: " + ex.getMessage());
-	}
-
-	@Override
-	public void onFailure(RequestAccountBalance request, RpcException ex) {
-		System.out.println("RPC exception occured: " + ex.getMessage());
-	}
+    @Override
+    public void onResponse(ResponseBalance response, RequestAccountBalance request) {
+        // Print the balance
+        System.out.println("Account balance: " + response.getTotal());
+    }
+    
+    @Override
+    public void onRpcFailure(RpcException ex, RequestAccountBalance request) {
+        ex.printStackTrace();
+    }
+    
+    @Override
+    public void onFailure(Exception ex, RequestAccountBalance request) {
+        ex.printStackTrace();
+    }
 });
 
 // Send the request to the node (asynchronously)
