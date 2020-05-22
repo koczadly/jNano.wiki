@@ -65,24 +65,27 @@ The following example code queries the version of the node's software and local 
 // Configure a connection to localhost:7076
 RpcQueryNode node = new RpcQueryNode();
 
-// Construct the request
-RequestVersion request = new RequestVersion();
+// Construct the request and arguments
+RequestAccountBalance request = new RequestAccountBalance("nano_34qjpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiz");
 
-// Create the callback instance (could also define as a separate class)
-QueryCallback<ResponseVersion> callback = new QueryCallback<ResponseVersion>() {
-    @Override
-    public void onResponse(ResponseVersion response) { // Called if the response is successful
-        System.out.println("Node version: " + response.getNodeVendor()); // Print the node version
-    }
-    
-    @Override
-    public void onFailure(Exception ex) { // Called if there was an error when processing the query
-        if(ex instanceof RpcException) { // Issue with the request or problem with node
-            System.out.println("RPC exception occured: " + ex.getMessage());
-        }
-        ex.printStackTrace();
-    }
-};
+// Process the request and define callback as anonymous class
+node.processRequestAsync(request, new QueryCallback<>() {
+	@Override
+	public void onResponse(RequestAccountBalance request, ResponseBalance response) {
+		// Print the balance
+		System.out.println("Account balance: " + response.getTotal());
+	}
+
+	@Override
+	public void onFailure(RequestAccountBalance request, IOException ex) {
+		System.out.println("IO exception occured with connection: " + ex.getMessage());
+	}
+
+	@Override
+	public void onFailure(RequestAccountBalance request, RpcException ex) {
+		System.out.println("RPC exception occured: " + ex.getMessage());
+	}
+});
 
 // Send the request to the node (asynchronously)
 node.processRequestAsync(request, callback);
@@ -242,5 +245,5 @@ Native command | Request class | Response class | Notes
 
 ### Notes:
 1. Only creation of state blocks is supported, use version 1.0.0 for classic SEND/RECEIVE/OPEN/CHANGE blocks.
-2. Deprecated (but still functional). Use of provided [CurrencyDivisor](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/CurrencyDivisor.html) utility class is preferred for unit conversions.
+2. Deprecated (but still functional). Use of provided [NanoUnit](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/NanoUnit.html) utility class is preferred for unit conversions.
 3. Commands are flagged as debug-only, and are subject to change with future versions. No guarantee is provided on the future compatibility or availability of these commands.
