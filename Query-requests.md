@@ -77,12 +77,12 @@ node.processRequestAsync(request, new QueryCallback<>() {
     }
     
     @Override
-    public void onRpcFailure(RpcException ex, RequestAccountBalance request) {
+    public void onFailure(RpcException ex, RequestAccountBalance request) {
         ex.printStackTrace();
     }
     
     @Override
-    public void onFailure(Exception ex, RequestAccountBalance request) {
+    public void onFailure(IOException ex, RequestAccountBalance request) {
         ex.printStackTrace();
     }
 });
