@@ -86,9 +86,6 @@ node.processRequestAsync(request, new QueryCallback<>() {
         ex.printStackTrace();
     }
 });
-
-// Send the request to the node (asynchronously)
-node.processRequestAsync(request, callback);
 ```
 
 This gives the following response output in the console:
