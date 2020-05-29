@@ -4,15 +4,15 @@ A query request is simply a command which can be sent to the official Nano node 
 Requests are first serialized into the relevant JSON syntax and then sent over the HTTP protocol to the specified node address and port. From here the node will execute the command and feedback any necessary information as a response, which is then deserialized into the appropriate class.
 
 ## Node configuration
-***Note:** this section may be outdated, as the configurations have been replaced in V19*
+View [the official Nano documentation](https://docs.nano.org/running-a-node/configuration/) for further detailed information on node configuration.
 
-In order to make RPC requests, the external node needs to be correctly configured to accept and listen for them. To do this, you will need to open the `config.json` file in the nodes local working directory and make the following changes:
-
-- `rpc_enable` must be set to `true` in order for the node to accept RPC commands
-- `rpc/address` should be set to the network the RPC sever should bind to - for local IPv4 connections, use `::ffff:127.0.0.1`
-- `rpc/port` is the port which the RPC server binds to - default is 7076
-- `rpc/enable_control` needs to be set to `true` if you wish to use the control commands
-- `rpc/authorization_token` value should either be empty, or match the set authorization token value in your program
+In order to make RPC requests, the external node needs to be correctly configured to accept and listen for them. To do this, you will need to open the following configuration files in the node's local working directory:
+- `config-node.toml`:
+  - `rpc/enable` must be set to `true` in order for the node to accept RPC commands
+- `config-rpc.toml`:
+  - `address` should be set to the network the RPC sever should bind to - for local connections, use `::1`
+  - `port` is the port which the RPC server binds to — default is 7076
+  - `enable_control` needs to be set to `true` if you wish to use the control commands
 
 # How to use the library
 Use the [RpcQueryNode](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/RpcQueryNode.html) class to specify a remote node which accepts RPC requests and handles all requests. Each instance represents a different node endpoint (ip/port), allowing your program to operate with multiple nodes if necessary. **If an IP address and port are not specified, then the library will default to using localhost on port 7076.**
@@ -115,7 +115,6 @@ Exception class | Description
 [RpcInvalidArgumentException](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcInvalidArgumentException.html) | Thrown if one of the given request arguments are not valid.
 [RpcEntityNotFoundException](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcEntityNotFoundException.html) | Thrown if one of the referenced entities (eg. account, wallet, block hash) do not exist.
 [RpcWalletLockedException](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcWalletLockedException.html) | Thrown when a query needs access to a wallet which is currently locked.
-[RpcInvalidAuthTokenException](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcInvalidAuthTokenException.html) | Thrown when the set authorization token doesn't match the value that the node expects.<br>*This value should match the set token in the node's configuration.*
 [RpcFeatureDisabledException](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcFeatureDisabledException.html) | Thrown if a requested command requires a feature which is disabled on the node.<br>*You will need to change the relevant settings in the node's configuration.*
 [RpcControlDisabledException](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcControlDisabledException.html)<br><sup>*Extends RpcFeatureDisabledException*</sup> | Thrown when a request needs control access (which isn't enabled on the node).<br>*Refer to configuration section above to change this.*
 [RpcInvalidRequestJsonException](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcInvalidRequestJsonException.html) | Thrown if the node was unable to parse the sent request.<br/>*Ensure you are using the right version of jNano for the node version you are using.*
