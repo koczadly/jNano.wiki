@@ -41,7 +41,7 @@ class ExampleListener implements BlockCallbackListener {
         System.out.println("Type: " + block.getBlockContents().getType().toString()); //Outputs block type
         
         if(block.getTransactionalAmount() != null) { //Might be null if non-transactional (ie. change blocks)
-            System.out.println("Value: " + block.getTransactionalAmount().toString()); //Outputs associated value
+            System.out.println("Value: " + NanoUnit.toFriendlyString​(block.getTransactionalAmount())); //Outputs associated value
         }
     }
 
@@ -53,5 +53,5 @@ This gives the following output to the console when a new block is retrieved by 
 ```text
 New block received: 8F8C89C0E27C46C5D95DBE30AEE633E0D8BC89B52FA22C884FF9F2BFE57D70CA
 Type: send
-Value: 1000000000000000000000000000000
+Value: 1 Nano
 ```
