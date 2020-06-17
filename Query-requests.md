@@ -27,7 +27,7 @@ along with a QueryCallback instance for handling the response. Once the command 
 ## Examples
 ### Synchronous queries (blocking)
 Interacting with the node, the ledger and its wallets is a relatively simple process.
-The following sample sends a request to the node to create a new account for the specified wallet ID.
+The following sample sends a request to the node to create a new account from a given seed and index.
 
 ```java
 try {
@@ -59,7 +59,7 @@ Private key: 4DA79354AE4099D47D5F424E145131219B3FE58D957BFF03A0508B136AF9A34D
 
 ### Asynchronous queries (non-blocking callbacks)
 You can also make asynchronous requests to the node, which will prevent the called thread from locking up by utilizing a thread pool and callbacks.
-The following example code queries the version of the node's software and local ledger, and prints it out to the console terminal.
+The following example code queries the balance of the specified account, and prints it to the console:
 
 ```java
 // Configure a connection to localhost:7076
@@ -91,7 +91,7 @@ node.processRequestAsync(request, new QueryCallback<>() {
 This gives the following response output in the console:
 
 ```text
-Node version: Nano 20.0
+Account balance: 27000000000
 ```
 
 You can also retrieve a `Future` object from the call, like so:
