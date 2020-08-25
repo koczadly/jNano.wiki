@@ -1,7 +1,7 @@
 # Introduction to block callbacks
 Block callbacks are a feature included in the official Nano node application which allow you to capture blocks as they enter the network in real-time, which can have a variety of different use cases such as checking for payments, monitoring the network transaction rate or providing additional services.
 
-The node sends notifies receivers through an HTTP request to the configured IP, port and target directory set. This library will open an elementary HTTP server, listen for new blocks from any connected nodes and then deconstruct the JSON into the relevant block classes, which are then broadcasted to the registered listener classes.
+The node sends notifies receivers through an HTTP request to the configured IP, port and target directory set. This library will operate a basic HTTP server, listen for new blocks from any connected nodes and then deconstruct the JSON into the relevant block classes, which are then broadcasted to the registered listener classes.
 
 ## Node configuration
 In order to utilise the block callback system, you will need to make the following changes to your nodes `config.json` file:
