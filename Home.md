@@ -1,10 +1,11 @@
 # Welcome to the jNano wiki!
 
 ## Obtaining data from the node
-**[Head over to the query requests page](https://github.com/koczadly/jNano/wiki/Query-requests)**
+- **[&gt; Query requests](https://github.com/koczadly/jNano/wiki/Query-requests)**
 
-## Receiving real-time block data
-**[Head over to the block callbacks page](https://github.com/koczadly/jNano/wiki/Block-callback)**
+## Receiving real-time data
+- **[&gt; WebSocket communication](https://github.com/koczadly/jNano/wiki/WebSocket-communication)**
+- **[&gt; Callback server](https://github.com/koczadly/jNano/wiki/Block-callback)** (not recommended)
 
 ## Importing the library
 This library is hosted on the Maven Central repository. To import your project in maven, add the following dependency to your `pom.xml` file:
