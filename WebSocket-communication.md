@@ -46,6 +46,7 @@ ws.setWsObserver(new YourWsObserver());
 
 // Attempt to connect to the WebSocket
 if (!ws.connect()) {
+    System.err.println("Could not connect to WebSocket!");
     return; // Connection failed
 }
 
@@ -54,7 +55,7 @@ ws.getTopics().topicConfirmedBlocks().registerListener((message, context) -> {
     System.out.println(message.getHash());                    // Print the block hash
     System.out.println("  " + message.getAmount());           // Print the transaction amount
     System.out.println("  " + message.getConfirmationType()); // Print the confirmation type
-    System.out.println("Voted by: " + message.getElectionInfo().getVoters()); // Print vote count
+    System.out.println("  Voted by: " + message.getElectionInfo().getVoters()); // Print vote count
 });
 
 // Subscribe to the confirmed blocks topic, and specify filters and configuration
@@ -99,9 +100,9 @@ Subscribed to topic!
 478DC8ECA3F0D3B4CEE42A5971F1D963F36FEE8E5DBF326E7A181864041F66D4
   547000000000000000000000000
   ACTIVE_QUORUM
-Voted by: 74
+  Voted by: 74
 C2BA24A043EAE962FD750F784FF5D8703FC09B703E531777F269EF7F99B04D29
   547000000000000000000000000
   ACTIVE_QUORUM
-Voted by: 65
+  Voted by: 65
 ```
