@@ -18,7 +18,7 @@ You can now initiate the Websocket connection through the use of the `connect()`
 
 Once the above is done, a listener should be registered for each topic you want to listen to. To do this, call any of the relevant `topicXXX()` methods returned by the call to `.getTopics()`, then call the `.registerListener(TopicListener)` method to register your listener. For example: `ws.getTopics().topicConfirmedBlocks().registerListener(myListener);`.
 
-Finally, you will need to subscribe to any of the topics through the `subscribe()` method. Some topics may support additional parameters, options and filters which you can pass through this method (check the table below), and others may also provide an update function for modifying existing filters. Calling the method without a timeout value will process them asynchronously, while the timeout variants (even with an indefinite timeout) will block and wait for an acknowledgement response from the server.
+Finally, you will need to subscribe to any of the topics through the `subscribe()` method. Some topics may support additional parameters, options and filters which you can pass through this method (check the table below), and others may also provide an update function for modifying existing filters. Calling the method `subscribe()` methods will process them asynchronously, while the `subscribeBlocking()` variants will block and wait for an acknowledgement response from the server before continuing. The same applies to the update and unsubscribe methods.
 
 ## Supported topics
 
