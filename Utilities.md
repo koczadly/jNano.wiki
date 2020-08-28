@@ -7,7 +7,7 @@ The above mentioned block classes all offer a range of constructors to create an
 Blocks can be directly hashed without the use of an external node or tool through the [getHash()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/block/Block.html#getHash--) method of the Block classes. Simply construct an instance through one of the above methods, then call `getHash()` on the block to calculate and retrieve the hash.
 
 ## Accounts
-Nano accounts can be represented by the [NanoAccount](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAccount.html) class, which allows you to split and convert the address between different formats. This class supports any prefix format, as long as the format and checksum computation remains the same as the official Nano network.
+Nano accounts can be represented by the [NanoAccount](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAccount.html) class, which allows you to split and convert the address between different formats. This class supports any prefix, as long as the format and checksum computation remains the same as the official Nano network.
 ### Construction
 To construct this class, use one of the available static parsing methods. For most use cases, the [parse(String)](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAccount.html#parse-java.lang.String-) function would be appropriate. Constructors are also offered for creating an account from a given array of bytes, or for changing the protocol identifier prefix.
 ### Validation
