@@ -24,14 +24,14 @@ Finally, you will need to subscribe to any of the topics through the `subscribe(
 
 Topic | Method | Class | Message class | Sub params | Update params
 --- | --- | --- | --- | --- | ---
-`confirmation` | [topicConfirmedBlocks()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicConfirmedBlocks--) | [WsTopicConfirmation](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/WsTopicConfirmation.html) | [TopicMessageConfirmation](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageConfirmation.html) | Yes | Yes 
-`active_difficulty` | [topicActiveDifficulty()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicConfirmedBlocks--) | [WsTopicActiveDifficulty](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/WsTopicActiveDifficulty.html) | [TopicMessageActiveDifficulty](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageActiveDifficulty.html) | No | No
-`bootstrap` | [topicBootstrap()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicBootstrap--) | [WsTopicBootstrap](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/WsTopicBootstrap.html) | [TopicMessageBootstrap](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageBootstrap.html) | No | No
-`stopped_election` | [topicStoppedElection()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicStoppedElection--) | [WsTopicStoppedElection](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/WsTopicStoppedElection.html) | [TopicMessageStoppedElection](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageStoppedElection.html) | No | No
-`telemetry` | [topicTelemetry()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicTelemetry--) | [WsTopicTelemetry](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/WsTopicTelemetry.html) | [TopicMessageTelemetry](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageTelemetry.html) | No | No
-`new_unconfirmed_block` | [topicUnconfirmedBlocks()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicUnconfirmedBlocks--) | [WsTopicUnconfirmedBlocks](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/WsTopicUnconfirmedBlocks.html) | [TopicMessageUnconfirmedBlock](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageUnconfirmedBlock.html) | No | No
-`vote` | [topicVote()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicVote--) | [WsTopicVote](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/WsTopicVote.html) | [TopicMessageVote](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageVote.html) | Yes  | No
-`work` | [topicWork()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicWork--) | [WsTopicWork](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/WsTopicWork.html) | [TopicMessageWork](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageWork.html) | No | No
+`confirmation` | [topicConfirmedBlocks()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicConfirmedBlocks--) | [TopicConfirmation](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/TopicConfirmation.html) | [TopicMessageConfirmation](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageConfirmation.html) | Yes | Yes 
+`active_difficulty` | [topicActiveDifficulty()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicConfirmedBlocks--) | [TopicActiveDifficulty](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/TopicActiveDifficulty.html) | [TopicMessageActiveDifficulty](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageActiveDifficulty.html) | No | No
+`bootstrap` | [topicBootstrap()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicBootstrap--) | [TopicBootstrap](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/TopicBootstrap.html) | [TopicMessageBootstrap](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageBootstrap.html) | No | No
+`stopped_election` | [topicStoppedElection()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicStoppedElection--) | [TopicStoppedElection](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/TopicStoppedElection.html) | [TopicMessageStoppedElection](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageStoppedElection.html) | No | No
+`telemetry` | [topicTelemetry()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicTelemetry--) | [TopicTelemetry](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/TopicTelemetry.html) | [TopicMessageTelemetry](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageTelemetry.html) | No | No
+`new_unconfirmed_block` | [topicUnconfirmedBlocks()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicUnconfirmedBlocks--) | [TopicUnconfirmedBlocks](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/TopicUnconfirmedBlocks.html) | [TopicMessageUnconfirmedBlock](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageUnconfirmedBlock.html) | No | No
+`vote` | [topicVote()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicVote--) | [TopicVote](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/TopicVote.html) | [TopicMessageVote](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageVote.html) | Yes  | No
+`work` | [topicWork()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicWork--) | [TopicWork](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/TopicWork.html) | [TopicMessageWork](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageWork.html) | No | No
 
 ## Example
 In the example below, we will listen for newly confirmed blocks which belong to a specific set of accounts (using a filter), and print the block and election information to the console.
@@ -60,7 +60,7 @@ ws.getTopics().topicConfirmedBlocks().registerListener((message, context) -> {
 
 // Subscribe to the confirmed blocks topic, and specify filters and configuration
 boolean subscribed = ws.getTopics().topicConfirmedBlocks().subscribeBlocking(
-        new WsTopicConfirmation.SubParameters()
+        new TopicConfirmation.SubParams()
         .setIncludeElectionInfo(true) // Include election info in the messages
         .setAccounts( // Account filter — only blocks in these accounts will notify the listener
                 NanoAccount.parse("nano_34qjpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiz"),
@@ -79,15 +79,12 @@ static class YourWsObserver implements WsObserver {
     }
 
     @Override
-    public void onMessage(JsonObject json, boolean handled) {}
-
-    @Override
     public void onClose(int code, String reason, boolean remote) {
         System.out.println("WebSocket disconnected!");
     }
 
     @Override
-    public void onError(Exception ex) {
+    public void onSocketError(Exception ex) {
         ex.printStackTrace();
     }
 }
