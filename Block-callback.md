@@ -1,3 +1,5 @@
+***NOTE:** This is a deprecated feature (though still fully functional). It's recommended that you use the new [WebSocket API](https://github.com/koczadly/jNano/wiki/WebSocket-communication) for better reliability.*
+
 # Introduction to block callbacks
 Block callbacks are a feature included in the official Nano node application which allow you to capture blocks as they enter the network in real-time, which can have a variety of different use cases such as checking for payments, monitoring the network transaction rate or providing additional services.
 
@@ -41,7 +43,7 @@ class ExampleListener implements BlockCallbackListener {
         System.out.println("Type: " + block.getBlockContents().getType().toString()); //Outputs block type
         
         if(block.getTransactionalAmount() != null) { //Might be null if non-transactional (ie. change blocks)
-            System.out.println("Value: " + NanoUnit.toFriendlyString​(block.getTransactionalAmount())); //Outputs associated value
+            System.out.println("Value: " + block.getTransactionalAmount()); //Outputs associated value
         }
     }
 
