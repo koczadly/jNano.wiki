@@ -12,7 +12,7 @@ In order to utilise the WebSockets functionality, you will need to configure and
 # How to use the library
 The [`NanoWebSocketClient`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/NanoWebSocketClient.html) class is the primary class used to configure and connect to the node's WebSocket interface. The constructor argument takes the address and port of the websocket endpoint, or will default to `localhost:7078` if using the parameter-less variant.
 
-In order to use the WebSocket library, it is recommended that you first specify a `WsObserver` object to monitor the status of the WebSocket. This can be accomplished through the `setWsObserver(WsObserver)` method within the `NanoWebSocketClient` class, and will allow you to be notified of when the websocket is opened and closed, as well as dealing with uncaught exceptions which may occur.
+In order to use the WebSocket library, it is recommended that you first specify a `WsObserver` object to monitor the status of the WebSocket. This can be accomplished through the `setObserver(WsObserver)` method within the `NanoWebSocketClient` class, and will allow you to be notified of when the websocket is opened and closed, as well as dealing with uncaught exceptions which may occur.
 
 You can now initiate the Websocket connection through the use of the `connect()` method. This will attempt to connect to the node's WebSocket, or return false if the connection could not be established.
 
@@ -29,7 +29,7 @@ Topic | Method | Message class | Sub params | Update params
 `bootstrap` | [topicBootstrap()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicBootstrap--) | [TopicMessageBootstrap](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageBootstrap.html) | ❌| ❌
 `stopped_election` | [topicStoppedElection()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicStoppedElection--) | [TopicMessageStoppedElection](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageStoppedElection.html) | ❌| ❌
 `telemetry` | [topicTelemetry()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicTelemetry--) | [TopicMessageTelemetry](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageTelemetry.html) | ❌| ❌
-`new_unconfirmed_block` | [topicUnconfirmedBlocks()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicUnconfirmedBlocks--) | [TopicMessageUnconfirmedBlock](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageUnconfirmedBlock.html) | ❌| ❌
+`new_unconfirmed_block` | [topicUnconfirmedBlocks()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicUnconfirmedBlocks--) | [Block](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/block/Block.html) | ❌| ❌
 `vote` | [topicVote()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicVote--) | [TopicMessageVote](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageVote.html) | ✔ | ❌
 `work` | [topicWork()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicWork--) | [TopicMessageWork](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageWork.html) | ❌| ❌
 
@@ -42,7 +42,7 @@ Main application code:
 NanoWebSocketClient ws = new NanoWebSocketClient();
 
 // Register a WebSocket observer (not necessary, but recommended)
-ws.setWsObserver(new SampleWsObserver());
+ws.setObserver(new SampleWsObserver());
 
 // Attempt to connect to the WebSocket
 if (!ws.connect()) {
@@ -62,10 +62,11 @@ ws.getTopics().topicConfirmedBlocks().registerListener((message, context) -> {
 // Subscribe to the confirmed blocks topic, and specify filters and configuration
 boolean subscribed = ws.getTopics().topicConfirmedBlocks().subscribeBlocking(
         new TopicConfirmation.SubParams()
-        .setIncludeElectionInfo(true) // Include election info in the messages
-        .setAccounts( // Account filter — only blocks in these accounts will notify the listener
-                NanoAccount.parse("nano_34qjpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiz"),
-                NanoAccount.parse("nano_1b9rcj4o7r37acf8hdm5iq9qn5tx8nfwqr51d6yxtknona1ybir5kgjpyoh9")));
+                .includeElectionInfo() // Include election info in the messages
+                .filterAccounts( // Account filter (only include blocks belonging to these accounts)
+                        "nano_34qjpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiz",
+                        "nano_1b9rcj4o7r37acf8hdm5iq9qn5tx8nfwqr51d6yxtknona1ybir5kgjpyoh9")
+);
 
 // Print subscription status
 System.out.println(subscribed ? "Subscribed to topic!" : "Could not subscribe to topic!");
