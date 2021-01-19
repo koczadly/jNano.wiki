@@ -12,7 +12,7 @@ Blocks can be directly hashed without the use of an external node or tool throug
 TODO
 
 ### Proof of work
-Proof of work solutions can be represented by the [WorkSolution](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/work/WorkSolution.html) class, and work difficulties can be represented by the [`WorkDifficulty`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/work/WorkDifficulty.html) class. Both of these model classes offer a range of methods to run direct calculations, without requiring a connection to a node.
+Proof of work solutions can be represented by the [`WorkSolution`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/work/WorkSolution.html) class, and work difficulties can be represented by the [`WorkDifficulty`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/work/WorkDifficulty.html) class. Both of these model classes offer a range of methods to run direct calculations, without requiring a connection to a node.
 
 ## Accounts
 Nano accounts can be represented by the [`NanoAccount`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAccount.html) class, which allows you to split and convert the address between different formats. This class supports any prefix, as long as the format and checksum computation remains the same as the official Nano network.
