@@ -10,7 +10,7 @@ The above mentioned block classes all offer a range of constructors to create an
 Blocks can be directly hashed without the use of an external node or tool through the [`getHash()`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/block/Block.html#getHash--) method of the Block classes. Simply construct an instance through one of the above methods, then call `getHash()` on the block to calculate and retrieve the hash.
 
 ### Signing
-Blocks may be signed using the [`sign(HexData)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/block/Block.html) instance method by passing the private key of the signer account. The signature of the block will be overwritten with the new computed signature value.
+Blocks may be signed using the [`sign(HexData)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/block/Block.html) instance method by passing the private key of the signer account. The signature of the block will be overwritten with the new computed signature value. If you're creating a new block, simply pass a `null` or placeholder value as the signature during construction, and *then* call the `sign()` method on the block with your private key.
 
 The signature value may also be verified through the [`verifySignature(NanoAccount)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/block/Block.html#verifySignature-uk.oczadly.karl.jnano.model.NanoAccount-) method, which tests if the provided account (public key) matches the signature value and block contents.
 
