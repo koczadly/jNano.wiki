@@ -1,3 +1,4 @@
+
 # Utilities
 ## Blocks
 Blocks can be represented by the built-in Block model classes: [`StateBlock`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/block/StateBlock.html), [`OpenBlock`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/block/OpenBlock.html), [`ChangeBlock`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/block/ChangeBlock.html), [`SendBlock`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/block/SendBlock.html), [`ReceiveBlock`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/block/ReceiveBlock.html).
@@ -9,18 +10,53 @@ The above mentioned block classes all offer a range of constructors to create an
 Blocks can be directly hashed without the use of an external node or tool through the [`getHash()`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/block/Block.html#getHash--) method of the Block classes. Simply construct an instance through one of the above methods, then call `getHash()` on the block to calculate and retrieve the hash.
 
 ### Signing
-TODO
+Blocks may be signed using the [`sign(HexData)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/block/Block.html) instance method by passing the private key of the signer account. The signature of the block will be overwritten with the new computed signature value.
+
+The signature value may also be verified through the [`verifySignature(NanoAccount)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/block/Block.html#verifySignature-uk.oczadly.karl.jnano.model.NanoAccount-) method, which tests if the provided account (public key) matches the signature value and block contents.
+
+Alternatively, the static methods offered by [`BlockSigningUtil`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/BlockSigningUtil.html) may be used to perform more low-level signature operations, though these aren't recommended unless necessary.
 
 ### Proof of work
 Proof of work solutions can be represented by the [`WorkSolution`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/work/WorkSolution.html) class, and work difficulties can be represented by the [`WorkDifficulty`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/work/WorkDifficulty.html) class. Both of these model classes offer a range of methods to run direct calculations, without requiring a connection to a node.
+
+`WorkSolution` also offers some basic static methods for generating work values using the CPU, although these aren't recommended and may be slow and inefficient.
 
 ## Accounts
 Nano accounts can be represented by the [`NanoAccount`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAccount.html) class, which allows you to split and convert the address between different formats. This class supports any prefix, as long as the format and checksum computation remains the same as the official Nano network.
 
 ### Construction
-To construct this class, use one of the available static parsing methods. For most use cases, the [`parse(String)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAccount.html#parse-java.lang.String-) function would be appropriate. Constructors are also offered for creating an account from a given array of bytes, or for changing the protocol identifier prefix.
+To construct this class, use one of the available static parsing methods. For most use cases, the [`parse(String)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAccount.html#parse-java.lang.String-) function would be appropriate. Other parse methods are available for parsing and verifying specific formats. Constructors are also offered for creating an account from a given array of bytes, or for changing the protocol identifier prefix.
+
+The following code will parse an address, and obtain some values:
+```java
+NanoAccount account = NanoAccount.parse("nano_34qjpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiz");
+String hex = account.toPublicKey(); // "8AF1B28DA06C9CA2466159428733B971068BF154DBA2AB10372510D52E86CC97"
+String prefix = account.getPrefix(); // "nano"
+boolean isNano = account.isValidNano(); // true (if prefix is either "nano" or "xrb")
+```
+
 ### Validation
 If you wish to validate an address, static methods are also provided. [`isValidNano(String)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAccount.html#isValidNano-java.lang.String-) will check that an account's format and checksum is valid *and* ensure that the prefix is either `nano` or `xrb`. The [`isValid(String, String...)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAccount.html#isValid-java.lang.String-java.lang.String...-) method will also check validity of the address, and compare against the array of allowed prefixes (if provided).
+
+### Deriving from a private key
+To obtain the account (public key) of a private key, you can use the [`fromPrivateKey​(HexData privKey)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAccount.html#fromPrivateKey-uk.oczadly.karl.jnano.model.HexData-) static method.
+For example:
+```java
+HexData privateKey = new HexData("80BC56D9D0260915F7967F5891C7DB41EF1B680842E521474933C5DA6102A089");
+NanoAccount account = NanoAccount.fromPrivateKey(privateKey);
+String addr = account.toAddress(); // nano_36zya77ueshnu1n5pge6nxo63xrx6a9c8kcp3uk8byo9br67rubphu5b4o14
+```
+
+## Wallets
+The [`WalletUtil`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/WalletUtil.html) provides various utility methods for creating your own wallets. [`generateRandomSeed()`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/WalletUtil.html#generateRandomSeed--) can be used to securely generate a new random seed or private key.
+
+For creating private keys from a seed, the [`deriveKeyFromSeed(HexData, int)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/WalletUtil.html#deriveKeyFromSeed-uk.oczadly.karl.jnano.model.HexData-int-) method can be used. This is compatible with the Nano reference wallet, and uses the same algorithm to derive the private key from the seed. For example:
+```java
+HexData seed = new HexData("D59B918B46835FD053A316E6DEE19AC0CA536641CF8CFBEC1184843E8765D79E");
+HexData pk1 = WalletUtil.deriveKeyFromSeed(seed, 0); // 928A53D4CADA117A17A5FD10BEF9FF537E7CD8D27CA09D7180CCE13B6E486077
+HexData pk2 = WalletUtil.deriveKeyFromSeed(seed, 1); // 90F2F3E35F657ED0F8E7F8C85DA07D757F899212A43C3FE082620B5FEC5630CC
+HexData pk3 = WalletUtil.deriveKeyFromSeed(seed, 2); // F5AC271B8BB50DEE4A3C6AA9FD57104B9E98E404FE188290E199528D08AA6DFC
+```
 
 ## Unit conversion
 For representing quantities of the currency and performing unit conversions, the [`NanoAmount`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAmount.html) class can be used. A range of static methods are provided to parse an amount of Nano ([`valueOfNano(BigDecimal)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAmount.html#valueOfNano-java.math.BigDecimal-)) or Raw ([`valueOfRaw(BigInteger)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAmount.html#valueOfRaw-java.math.BigInteger-)) into an object. The class provides various instance methods for formatting and converting to different types.
@@ -29,12 +65,11 @@ The following example will convert Nano into raw:
 ```java
 NanoAmount amount = NanoAmount.valueOfNano(new BigDecimal("27.4"));
 
-String str = amount;                // "27.4 Nano"
+String str = amount.toString();     // "27.4 Nano"
 BigInteger raw = amount.getAsRaw(); // 27400000000000000000000000000000
 ```
 
 ## Constants
 The [`NanoConstants`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/NanoConstants.html) class provides a range of different `static final` constants which provide access to common accounts and block hashes.
 
-## Account versions/epochs
-The [AccountEpoch](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/AccountEpoch.html) enum class contains a list of current known account epoch versions, with the associated identifiers and signer accounts.
+The [`AccountEpoch`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/AccountEpoch.html) enum contains a list of current known account epoch versions, with the associated identifiers and signer accounts.
