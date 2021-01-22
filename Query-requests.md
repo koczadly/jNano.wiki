@@ -127,7 +127,7 @@ Exception class | Description
 [`RpcUnrecognizedException`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcUnrecognizedException.html) | Thrown if the underlying exception type/category cannot be parsed.
 
 ## Command lookup table
-Below is a list of request and response commands currently supported by jNano (accurate as of v2.0.0). Request classes are under the `uk.oczadly.karl.jnano.rpc.request.{category}.*` package, and response classes are under the `uk.oczadly.karl.jnano.rpc.response.*` package.
+Below is a list of request and response commands currently supported by jNano. Request classes are located in the `uk.oczadly.karl.jnano.rpc.request.{category}` packages, and response classes are in the `uk.oczadly.karl.jnano.rpc.response` package.
 
 For more information on commands, view the [official Nano RPC documentation](https://docs.nano.org/commands/rpc-protocol/).
 
