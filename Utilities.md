@@ -48,7 +48,7 @@ String addr = account.toAddress(); // nano_36zya77ueshnu1n5pge6nxo63xrx6a9c8kcp3
 ```
 
 ## Wallets
-The [`WalletUtil`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/WalletUtil.html) provides various utility methods for creating your own wallets. [`generateRandomSeed()`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/WalletUtil.html#generateRandomSeed--) can be used to securely generate a new random seed or private key.
+The [`WalletUtil`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/WalletUtil.html) provides various utility methods for creating your own wallets. [`generateRandomKey()`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/WalletUtil.html#generateRandomKey--) can be used to securely generate a new random seed or private key.
 
 For creating private keys from a seed, the [`deriveKeyFromSeed(HexData, int)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/WalletUtil.html#deriveKeyFromSeed-uk.oczadly.karl.jnano.model.HexData-int-) method can be used. This is compatible with the Nano reference wallet, and uses the same algorithm to derive the private key from the seed. For example:
 ```java
