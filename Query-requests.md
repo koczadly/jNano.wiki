@@ -32,18 +32,19 @@ The following sample sends a request to the node to create a new account from a 
 ```java
 try {
     // Configure a connection to localhost:7076
-    RpcQueryNode node = new RpcQueryNode();
+    RpcQueryNode rpc = new RpcQueryNode();
     
-    // Create request (using deterministic_key) and assign arguments (seed and index)
-    RequestDeterministicKey req = new RequestDeterministicKey("B717EE137F867E2EF8045798B8B341FE04D45A7B12243F765ECF88771E9A2927", 0);
+    // Construct the request and arguments
+    RequestBlockInfo req = new RequestBlockInfo(
+            "B3B23FD0AB8B6E440953D443402EEE14BC7A3A1E3F71D60C43D001587EAD80F7");
     
-    // Process request and obtain result
-    ResponseKeyPair response = node.processRequest(req);
-    
-    // Print response information
-    System.out.println("Address: " + response.getAccountAddress());
-    System.out.println("Public key: " + response.getPublicKey());
-    System.out.println("Private key: " + response.getPrivateKey());
+    // Process the query
+    ResponseBlockInfo info = rpc.processRequest(req);
+        
+    // Handle/print retrieved information
+    System.out.println("Amount: " + info.getAmount());
+    System.out.println("Type: " + info.getContents().getType());
+    System.out.println("Height: " + info.getHeight());
 } catch (RpcException | IOException e) {
     e.printStackTrace();
 }
@@ -52,9 +53,9 @@ try {
 This outputs the following text to the console:
 
 ```text
-Address: nano_3j83njoont4u11cqmfw8h6x17eckh97kabqwytwka4mp4qw8o9c8kjf58fff
-Public key: C4C1A46B5A685B001579B786793A02B15279CB2426FCF6B9240A7615F86A9D46
-Private key: 4DA79354AE4099D47D5F424E145131219B3FE58D957BFF03A0508B136AF9A34D
+Amount: 15.628446… Nano
+Type: state
+Height: 525576
 ```
 
 ### Asynchronous queries (non-blocking callbacks)
@@ -63,13 +64,14 @@ The following example code queries the balance of the specified account, and pri
 
 ```java
 // Configure a connection to localhost:7076
-RpcQueryNode node = new RpcQueryNode();
+RpcQueryNode rpc = new RpcQueryNode();
 
 // Construct the request and arguments
-RequestAccountBalance request = new RequestAccountBalance("nano_34qjpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiz");
+RequestAccountBalance req = new RequestAccountBalance(
+        "nano_3x4ui45q1cw8hydmfdn4ec5ijsdqi4ryp14g4ayh71jcdkwmddrq7ca9xzn9");
 
 // Process the request and define callback as anonymous class
-node.processRequestAsync(request, new QueryCallback<>() {
+rpc.processRequestAsync(req, new QueryCallback<>() {
     @Override
     public void onResponse(ResponseBalance response, RequestAccountBalance request) {
         // Print the balance
@@ -91,7 +93,7 @@ node.processRequestAsync(request, new QueryCallback<>() {
 This gives the following response output in the console:
 
 ```text
-Account balance: 27000000000
+Account balance: 12,888,717.767914… Nano
 ```
 
 You can also retrieve a `Future` object from the call, like so:
@@ -232,12 +234,7 @@ RPC command | Request class | Response class
 [`wallet_work_get`](https://docs.nano.org/commands/rpc-protocol/#wallet_work_get) | [`RequestWalletWorkGet`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWalletWorkGet.html) | [`ResponseWalletWork`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseWalletWork.html)
 [`work_get`](https://docs.nano.org/commands/rpc-protocol/#work_get) | [`RequestWorkGet`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWorkGet.html) | [`ResponseWork`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseWork.html)
 [`work_set`](https://docs.nano.org/commands/rpc-protocol/#work_set) | [`RequestWorkSet`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/wallet/RequestWorkSet.html) | [`ResponseSuccessful`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html)
-[`krai_from_raw`](https://docs.nano.org/commands/rpc-protocol/#krai_from_raw) | [`RequestConvertUnits`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/conversion/RequestConvertUnits.html) | [`ResponseAmount`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAmount.html)
-[`krai_to_raw`](https://docs.nano.org/commands/rpc-protocol/#krai_to_raw) | [`RequestConvertUnits`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/conversion/RequestConvertUnits.html) | [`ResponseAmount`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAmount.html)
-[`mrai_from_raw`](https://docs.nano.org/commands/rpc-protocol/#mrai_from_raw) | [`RequestConvertUnits`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/conversion/RequestConvertUnits.html) | [`ResponseAmount`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAmount.html)
-[`mrai_to_raw`](https://docs.nano.org/commands/rpc-protocol/#mrai_to_raw) | [`RequestConvertUnits`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/conversion/RequestConvertUnits.html) | [`ResponseAmount`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAmount.html)
-[`rai_from_raw`](https://docs.nano.org/commands/rpc-protocol/#rai_from_raw) | [`RequestConvertUnits`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/conversion/RequestConvertUnits.html) | [`ResponseAmount`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAmount.html)
-[`rai_to_raw`](https://docs.nano.org/commands/rpc-protocol/#rai_to_raw) | [`RequestConvertUnits`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/conversion/RequestConvertUnits.html) | [`ResponseAmount`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAmount.html)
+[`krai_from_raw`](https://docs.nano.org/commands/rpc-protocol/#krai_from_raw)<br>[`krai_to_raw`](https://docs.nano.org/commands/rpc-protocol/#krai_to_raw)<br>[`mrai_from_raw`](https://docs.nano.org/commands/rpc-protocol/#mrai_from_raw)<br>[`mrai_to_raw`](https://docs.nano.org/commands/rpc-protocol/#mrai_to_raw)<br>[`rai_from_raw`](https://docs.nano.org/commands/rpc-protocol/#rai_from_raw)<br>[`rai_to_raw`](https://docs.nano.org/commands/rpc-protocol/#rai_to_raw)<br> | [`RequestConvertUnits`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/conversion/RequestConvertUnits.html) | [`ResponseAmount`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseAmount.html)
 [`node_id`](https://docs.nano.org/commands/rpc-protocol/#node_id) | [`RequestNodeId`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestNodeId.html) | [`ResponseNodeId`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseNodeId.html)
 [`node_id_delete`](https://docs.nano.org/commands/rpc-protocol/#node_id_delete) | [`RequestNodeIdDelete`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestNodeIdDelete.html) | [`ResponseSuccessful`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseSuccessful.html)
 [`confirmation_height_currently_processing`](https://docs.nano.org/commands/rpc-protocol/#confirmation_height_currently_processing) | [`RequestConfirmationHeightProcessing`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/request/node/RequestConfirmationHeightProcessing.html) | [`ResponseBlockHash`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/response/ResponseBlockHash.html)
