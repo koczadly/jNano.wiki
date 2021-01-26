@@ -19,10 +19,10 @@ Use the [RpcQueryNode](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/u
 
 To specify a request and parameters, use one of the available pre-defined classes listed in the lookup table at the bottom of this page, or create your own for unsupported operations or custom nodes.
 
-**If you want to make a synchronous request** (using the current thread), pass the request instance to the `processRequest` function, and the node's response will be returned as the suitable class or an RpcException will be thrown.
+**If you want to make a synchronous request** (using the current thread), pass the request instance to the `processRequest` function, and the node's response will be returned as the suitable class or an `RpcException` will be thrown.
 
 **To make asynchronous requests** (using a separate thread), pass the request instance to the `processRequestAsync` function, 
-along with a QueryCallback instance for handling the response. Once the command has been processed by the remote node, the appropriate callback function will be called from the thread, where either the response or exception can be handled. Alternatively (or in conjunction), you can utilise the `Future` object returned by the async method(s) for retrieving responses, checking the status of the requests, or cancelling queued requests.
+along with a `QueryCallback` instance for handling the response. Once the command has been processed by the remote node, the appropriate callback function will be called from the thread, where either the response or exception can be handled. Alternatively (or in conjunction), you can utilise the `Future` object returned by the async method(s) for retrieving responses, checking the status of the requests, or cancelling queued requests.
 
 ## Examples
 ### Synchronous queries (blocking)
@@ -126,7 +126,7 @@ Exception class | Description
 [`RpcInvalidResponseException`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcInvalidResponseException.html) | Thrown if the node returns an invalid JSON response.<br/>*Ensure you are using the right version of jNano for the node version you are using.*
 [`RpcUnknownCommandException`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcUnknownCommandException.html) | Thrown if the node does not understand the request command.<br/>*Ensure you are using the right version of jNano for the node version you are using.*
 [`RpcInternalException`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcInternalException.html) | Thrown if the node encounters an internal error.
-[`RpcUnrecognizedException`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcUnrecognizedException.html) | Thrown if the underlying exception type/category cannot be parsed.
+[`RpcUnrecognizedException`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcUnrecognizedException.html) | Thrown if the underlying exception type, category or details could not be determined.
 
 ## Command lookup table
 Below is a list of request and response commands currently supported by jNano. Request classes are located in the `uk.oczadly.karl.jnano.rpc.request.{category}` packages, and response classes are in the `uk.oczadly.karl.jnano.rpc.response` package.
