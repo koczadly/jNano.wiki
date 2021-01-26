@@ -6,6 +6,18 @@ Blocks can be represented by the built-in model classes: [`StateBlock`](https://
 ### Creation & construction
 The above mentioned block classes all offer a range of constructors to create and populate the relevant fields. In addition, the [`StateBlockBuilder`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/block/StateBlockBuilder.html) utility class can be used to build instances of `StateBlock` classes, accepting a variety of different arguments. If constructing from a JSON block, you can call the [`Block.parse(String)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/block/Block.html#parse-java.lang.String-) static method.
 
+The following example will create a state block from a set of information, and sign the block. Note that the work value will still need to be computed (can be done after creation). The `account` field does not need to be specified as it can be derived from the private key, and the `previous` field is not set as the block is an `open` subtype.
+```java
+String privKey = "A3293644AC105DEE5A0202B7EF976A06E790908EE0E8CC43AEF845380BFF954E";
+
+StateBlock b = new StateBlockBuilder()
+        .setSubtype(StateBlockSubType.OPEN)
+        .setLink("BF4A559FEF44D4A9C9CEF4972886A51FC83AD1A2BEE4CDD732F62F3C166D6D4F")
+        .setBalance("123000000000000000000000000")
+        .setRepresentative("nano_3jwrszth46rk1mu7rmb4rhm54us8yg1gw3ipodftqtikf5yqdyr7471nsg1k")
+        .buildAndSign(privKey);
+```
+
 ### Hashing
 Blocks can be directly hashed without the use of an external node or tool through the [`getHash()`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/block/Block.html#getHash--) method of the Block classes. Simply construct an instance through one of the above methods, then call `getHash()` on the block to calculate and retrieve the hash.
 
