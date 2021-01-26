@@ -8,10 +8,10 @@ View [the official Nano documentation](https://docs.nano.org/running-a-node/conf
 
 In order to make RPC requests, the external node needs to be correctly configured to accept and listen for them. To do this, you will need to open the following configuration files in the node's local working directory:
 - `config-node.toml`:
-  - `rpc/enable` must be set to `true` in order for the node to accept RPC commands
+  - `rpc.enable` must be set to `true` in order for the node to accept RPC commands
 - `config-rpc.toml`:
-  - `address` should be set to the network the RPC sever should bind to - for local connections, use `::1`
-  - `port` is the port which the RPC server binds to — default is 7076
+  - `address` should be set to the network the RPC sever should bind to — for local connections, use `::1`
+  - `port` is the port which the RPC server binds to — default is `7076`
   - `enable_control` needs to be set to `true` if you wish to use the control commands
 
 # How to use the library
