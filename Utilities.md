@@ -26,7 +26,7 @@ Blocks may be signed using the [`sign(HexData)`](https://www.javadoc.io/static/u
 
 The signature value may also be verified through the [`verifySignature(NanoAccount)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/block/Block.html#verifySignature-uk.oczadly.karl.jnano.model.NanoAccount-) method, which tests if the provided account (public key) matches the signature value and block contents.
 
-Alternatively, the static methods offered by [`BlockSigningUtil`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/BlockSigningUtil.html) may be used to perform more low-level signature operations, though these aren't recommended unless necessary.
+Alternatively, the static methods offered by [`CryptoUtil`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/CryptoUtil.html) may be used to perform more low-level signature operations, though these aren't recommended unless necessary.
 
 ### Proof of work
 Proof of work solutions can be represented by the [`WorkSolution`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/work/WorkSolution.html) class, and work difficulties can be represented by the [`WorkDifficulty`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/work/WorkDifficulty.html) class. Both of these model classes offer a range of methods to run direct calculations, without requiring a connection to a node.
