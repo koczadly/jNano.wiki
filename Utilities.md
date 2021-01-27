@@ -51,7 +51,7 @@ boolean isNano = account.isValidNano(); // true (if prefix is either "nano" or "
 If you wish to validate an address, static methods are also provided. [`isValidNano(String)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAccount.html#isValidNano-java.lang.String-) will check that an account's format and checksum is valid *and* ensure that the prefix is either `nano` or `xrb`. The [`isValid(String, String...)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAccount.html#isValid-java.lang.String-java.lang.String...-) method will also check validity of the address, and compare against the array of allowed prefixes (if provided).
 
 ### Deriving from a private key
-To obtain the account (public key) of a private key, you can use the [`fromPrivateKey​(HexData privKey)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAccount.html#fromPrivateKey-uk.oczadly.karl.jnano.model.HexData-) static method.
+To obtain the account (public key) of a private key, you can use the [`fromPrivateKey​(HexData)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAccount.html#fromPrivateKey-uk.oczadly.karl.jnano.model.HexData-) static method.
 For example:
 ```java
 HexData privateKey = new HexData("80BC56D9D0260915F7967F5891C7DB41EF1B680842E521474933C5DA6102A089");
