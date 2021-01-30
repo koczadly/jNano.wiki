@@ -8,7 +8,7 @@ The above mentioned block classes all offer a range of constructors to create an
 
 The following example will create a state block from a set of information, and sign the block. Note that the work value will still need to be computed (can be done after creation). The `account` field does not need to be specified as it can be derived from the private key, and the `previous` field is not set as the block is an `open` subtype.
 ```java
-String privKey = "A3293644AC105DEE5A0202B7EF976A06E790908EE0E8CC43AEF845380BFF954E";
+HexData privKey = new HexData("A3293644AC105DEE5A0202B7EF976A06E790908EE0E8CC43AEF845380BFF954E");
 
 StateBlock b = new StateBlockBuilder()
         .setSubtype(StateBlockSubType.OPEN)
@@ -49,6 +49,12 @@ boolean isNano = account.isValidNano(); // true (if prefix is either "nano" or "
 
 ### Validation
 If you wish to validate an address, static methods are also provided. [`isValidNano(String)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAccount.html#isValidNano-java.lang.String-) will check that an account's format and checksum is valid *and* ensure that the prefix is either `nano` or `xrb`. The [`isValid(String, String...)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAccount.html#isValid-java.lang.String-java.lang.String...-) method will also check validity of the address, and compare against the array of allowed prefixes (if provided).
+
+```java
+String address = "ban_1bananobh5rat99qfgt1ptpieie5swmoth87thi74qgbfrij7dcgjiij94xr";
+NanoAccount.isValid(address, "ban"); // Returns true
+NanoAccount.isValid(address, "nano"); // Returns false (prefix doesn't match)
+```
 
 ### Deriving from a private key
 To obtain the account (public key) of a private key, you can use the [`fromPrivateKey​(HexData)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAccount.html#fromPrivateKey-uk.oczadly.karl.jnano.model.HexData-) static method.
