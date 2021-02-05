@@ -6,16 +6,15 @@ Blocks can be represented by the built-in model classes: [`StateBlock`](https://
 ### Creation & construction
 The above mentioned block classes all offer a range of constructors to create and populate the relevant fields. In addition, the [`StateBlockBuilder`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/block/StateBlockBuilder.html) utility class can be used to build instances of `StateBlock` classes, accepting a variety of different arguments. If constructing from a JSON block, you can call the [`Block.parse(String)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/block/Block.html#parse-java.lang.String-) static method.
 
-The following example will create a state block from a set of information, and sign the block. Note that the work value will still need to be computed (can be done after creation). The `account` field does not need to be specified as it can be derived from the private key, and the `previous` field is not set as the block is an `open` subtype.
+The following example will create a state block from a set of information, and sign the block. The `account` field does not need to be specified as it can be derived from the private key, and the `previous` field is not set as the block is an `open` subtype.
 ```java
-HexData privKey = new HexData("A3293644AC105DEE5A0202B7EF976A06E790908EE0E8CC43AEF845380BFF954E");
-
 StateBlock b = new StateBlockBuilder()
         .setSubtype(StateBlockSubType.OPEN)
         .setLink("BF4A559FEF44D4A9C9CEF4972886A51FC83AD1A2BEE4CDD732F62F3C166D6D4F")
         .setBalance("123000000000000000000000000")
         .setRepresentative("nano_3jwrszth46rk1mu7rmb4rhm54us8yg1gw3ipodftqtikf5yqdyr7471nsg1k")
-        .buildAndSign(privKey);
+        .generateWork(yourWorkGenerator)
+        .buildAndSign("A3293644AC105DEE5A0202B7EF976A06E790908EE0E8CC43AEF845380BFF954E"); // Private key
 ```
 
 ### Hashing
@@ -31,7 +30,36 @@ Alternatively, the static methods offered by [`CryptoUtil`](https://www.javadoc.
 ### Proof of work
 Proof of work solutions can be represented by the [`WorkSolution`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/work/WorkSolution.html) class, and work difficulties can be represented by the [`WorkDifficulty`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/work/WorkDifficulty.html) class. Both of these model classes offer a range of methods to run direct calculations, without requiring a connection to a node.
 
-`WorkSolution` also offers some basic static methods for generating work values using the CPU, although these aren't recommended and may be slow and inefficient.
+#### Difficulty thresholds
+The [`WorkDifficultyPolicy`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/policy/WorkDifficultyPolicy.html) interface can be used to fetch the minimum work difficulty threshold for blocks. The following implementations are available:
+
+Implementation | Description
+--- | ---
+[`NodeWorkDifficultyPolicy`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/policy/NodeWorkDifficultyPolicy.html) | Retrieves the recommended difficulties from an external node through the RPC interface.
+[`ConstantDifficultyPolicyV1`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/policy/ConstantDifficultyPolicyV1.html) | Uses the same difficulty for all block types.
+[`ConstantDifficultyPolicyV2`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/policy/ConstantDifficultyPolicyV2.html) | Uses two sets of difficulties for `send` and `receive` block subtypes.
+
+You can also retrieve the constant values from the `NetworkConstants` class like so: `NetworkConstants.NANO.getWorkDifficulties()`.
+
+#### Work generation
+The [`WorkGenerator`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/WorkGenerator.html) implementation classes may be used to generate proof-of-work solutions for blocks. The following implementations are provided:
+
+Implementation | Description
+--- | ---
+[`CPUWorkGenerator`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/CPUWorkGenerator.html) | Generates work on the CPU within the JVM.
+[`NodeWorkGenerator`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/NodeWorkGenerator.html) | Generates work on an external node through the RPC interface.
+
+**Important:** You should aim to reduce the number of instantiated `WorkGenerator` objects in your application as they spawn a background thread. Instances should be re-used throughout your application.
+
+Example work generation:
+```java
+Block block = ...
+
+RpcQueryNode rpc = ...
+WorkGenerator workGen = new NodeWorkGenerator(rpc); // Note: read above, only create one instance
+
+Future<WorkSolution> work = workGen.generate(block);
+```
 
 ## Accounts
 Nano accounts can be represented by the [`NanoAccount`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAccount.html) class, which allows you to split and convert the address between different formats. This class supports any prefix, as long as the format and checksum computation remains the same as the official Nano network.
@@ -42,9 +70,9 @@ To construct this class, use one of the available static parsing methods. For mo
 The following code will parse an address, and obtain some values:
 ```java
 NanoAccount account = NanoAccount.parse("nano_34qjpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiz");
-String hex = account.toPublicKey(); // "8AF1B28DA06C9CA2466159428733B971068BF154DBA2AB10372510D52E86CC97"
-String prefix = account.getPrefix(); // "nano"
-boolean isNano = account.isValidNano(); // true (if prefix is either "nano" or "xrb")
+account.toPublicKey(); // "8AF1B28DA06C9CA2466159428733B971068BF154DBA2AB10372510D52E86CC97"
+account.getPrefix();   // "nano"
+account.isValidNano(); // true (if prefix is either "nano" or "xrb")
 ```
 
 ### Validation
@@ -52,7 +80,7 @@ If you wish to validate an address, static methods are also provided. [`isValidN
 
 ```java
 String address = "ban_1bananobh5rat99qfgt1ptpieie5swmoth87thi74qgbfrij7dcgjiij94xr";
-NanoAccount.isValid(address, "ban"); // Returns true
+NanoAccount.isValid(address, "ban");  // Returns true
 NanoAccount.isValid(address, "nano"); // Returns false (prefix doesn't match)
 ```
 
@@ -81,13 +109,17 @@ For representing quantities of the currency and performing unit conversions, the
 
 The following example will convert Nano into raw:
 ```java
-NanoAmount amount = NanoAmount.valueOfNano(new BigDecimal("27.4"));
+NanoAmount amount = NanoAmount.valueOfNano("27.4");
 
 String str = amount.toString();     // "27.4 Nano"
 BigInteger raw = amount.getAsRaw(); // 27400000000000000000000000000000
 ```
 
 ## Constants
-The [`NanoConstants`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/NanoConstants.html) class provides a range of different `static final` constants which provide access to common accounts and block hashes.
+The [`NetworkConstants`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/NetworkConstants.html) class provides a range of different `static final` constants which provide access to miscellaneous values for different networks and forks.
 
-The [`AccountEpoch`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/AccountEpoch.html) enum contains a list of current known account epoch versions, with the associated identifiers and signer accounts.
+The following data is made available:
+- Genesis block / account
+- Work difficulty thresholds
+- Account prefix
+- Account epoch upgrades
