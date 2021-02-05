@@ -53,9 +53,9 @@ if (!ws.connect()) {
 
 // Register a topic listener (in this case, using a lambda function)
 ws.getTopics().topicConfirmedBlocks().registerListener((message, context) -> {
-    System.out.println(message.getHash());                    // Print the block hash
-    System.out.println("  " + message.getAmount());           // Print the transaction amount
-    System.out.println("  " + message.getConfirmationType()); // Print the confirmation type
+    System.out.println(message.getHash());                                      // Print the block hash
+    System.out.println("  Amount: " + message.getAmount());                     // Print the transaction amount
+    System.out.println("  Conf: " + message.getConfirmationType());             // Print the confirmation type
     System.out.println("  Voted by: " + message.getElectionInfo().getVoters()); // Print vote count
 });
 
