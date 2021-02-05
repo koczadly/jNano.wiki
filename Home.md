@@ -1,5 +1,12 @@
 # Welcome to the jNano wiki!
 
+## Built-in utilities
+- **[&gt; Blocks](https://github.com/koczadly/jNano/wiki/Utilities#blocks)**
+- **[&gt; Proof-of-work (validation and generation)](https://github.com/koczadly/jNano/wiki/Utilities#proof-of-work)**
+- **[&gt; Accounts](https://github.com/koczadly/jNano/wiki/Utilities#accounts)**
+- **[&gt; Wallets](https://github.com/koczadly/jNano/wiki/Utilities#wallets)**
+- **[&gt; Unit conversion](https://github.com/koczadly/jNano/wiki/Utilities#unit-conversion)**
+
 ## Obtaining data from the node
 - **[&gt; Query requests](https://github.com/koczadly/jNano/wiki/Query-requests)**
 
