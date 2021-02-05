@@ -13,7 +13,7 @@ StateBlock b = new StateBlockBuilder()
         .setLink("BF4A559FEF44D4A9C9CEF4972886A51FC83AD1A2BEE4CDD732F62F3C166D6D4F")
         .setBalance("123000000000000000000000000")
         .setRepresentative("nano_3jwrszth46rk1mu7rmb4rhm54us8yg1gw3ipodftqtikf5yqdyr7471nsg1k")
-        .generateWork(yourWorkGenerator)
+        .generateWork(yourWorkGenerator) // Read below for work generation
         .buildAndSign("A3293644AC105DEE5A0202B7EF976A06E790908EE0E8CC43AEF845380BFF954E"); // Private key
 ```
 
