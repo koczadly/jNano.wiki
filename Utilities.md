@@ -67,12 +67,14 @@ Implementation | Description
 
 Example work generation:
 ```java
+RpcQueryNode rpc = ...
+WorkGenerator workGen = new NodeWorkGenerator(rpc); // Read above, only create one instance!
+```
+```java
 Block block = ...
 
-RpcQueryNode rpc = ...
-WorkGenerator workGen = new NodeWorkGenerator(rpc); // Note: read above, only create one instance
-
 Future<WorkSolution> work = workGen.generate(block);
+WorkSolution workVal = work.get();
 ```
 
 ## Accounts
