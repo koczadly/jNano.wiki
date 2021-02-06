@@ -8,7 +8,7 @@ The above mentioned block classes all offer a range of constructors to create an
 
 The following example will create a state block from a set of information, and sign the block. The `account` field does not need to be specified as it can be derived from the private key, and the `previous` field is not set as the block is an `open` subtype. The `representative` field may also be optionally ignored, and will instead use the account value.
 ```java
-StateBlock b = new StateBlockBuilder(StateBlockSubType.OPEN)
+StateBlock block = new StateBlockBuilder(StateBlockSubType.OPEN)
         .setLink("BF4A559FEF44D4A9C9CEF4972886A51FC83AD1A2BEE4CDD732F62F3C166D6D4F")
         .setBalance("123000000000000000000000000")
         .generateWork(yourWorkGenerator) // Read the below section on work generation
