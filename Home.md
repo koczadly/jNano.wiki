@@ -8,7 +8,7 @@
 - **[&gt; Unit conversion](https://github.com/koczadly/jNano/wiki/Utilities#unit-conversion)**
 
 ## Obtaining data from the node
-- **[&gt; Query requests](https://github.com/koczadly/jNano/wiki/Query-requests)**
+- **[&gt; RPC Queries](https://github.com/koczadly/jNano/wiki/RPC-Queries)**
 
 ## Receiving real-time data
 - **[&gt; WebSocket communication](https://github.com/koczadly/jNano/wiki/WebSocket-communication)**
