@@ -52,7 +52,11 @@ Implementation | Description
 [`ConstantDifficultyPolicyV2`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/policy/ConstantDifficultyPolicyV2.html) | Uses two sets of difficulties for `send` and `receive` block subtypes.
 [`BoundedWorkDifficultyPolicy`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/policy/BoundedWorkDifficultyPolicy.html) | Wraps a `WorkDifficultyPolicy` and restricts the multiplier to a specified range.
 
-You can also retrieve the constant values from the `NetworkConstants` class like so: `NetworkConstants.NANO.getWorkDifficulties()`.
+You can also retrieve the constant values from the `NetworkConstants` class like so:
+```java
+WorkDifficultyPolicy nano = NetworkConstants.NANO.getWorkDifficulties();
+WorkDifficultyPolicy banano = NetworkConstants.BANANO.getWorkDifficulties();
+```
 
 ### Work generation
 The [`WorkGenerator`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/WorkGenerator.html) implementation classes may be used to generate proof-of-work solutions for blocks. The following implementations are provided:
