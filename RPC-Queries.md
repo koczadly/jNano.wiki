@@ -1,4 +1,4 @@
-# Introduction to query requests
+# Introduction to RPC requests
 A query request is simply a command which can be sent to the official Nano node through RPC commands. Requests can be used for changing the state of a node or it's configured wallets, or for obtaining information from it about its current status or retrieving the block details from the ledger.
 
 Requests are first serialized into the relevant JSON syntax and then sent over the HTTP protocol to the specified node address and port. From here the node will execute the command and feedback any necessary information as a response, which is then deserialized into the appropriate class.
@@ -16,6 +16,8 @@ In order to make RPC requests, the external node needs to be correctly configure
 
 # How to use the library
 Use the [RpcQueryNode](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/RpcQueryNode.html) class to specify a remote node which accepts RPC requests and handles all requests. Each instance represents a different node endpoint (ip/port), allowing your program to operate with multiple nodes if necessary. **If an IP address and port are not specified, then the library will default to using localhost on port 7076.**
+
+You could also use the creation methods offered by the [`RpcServiceProviders`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/RpcServiceProviders.html) to connect to publicly available RPC API services.
 
 To specify a request and parameters, use one of the available pre-defined classes listed in the lookup table at the bottom of this page, or create your own for unsupported operations or custom nodes.
 
