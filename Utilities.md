@@ -50,6 +50,7 @@ Implementation | Description
 [`NodeWorkDifficultyPolicy`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/policy/NodeWorkDifficultyPolicy.html) | Retrieves the recommended difficulties from an external node through the RPC interface.
 [`ConstantDifficultyPolicyV1`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/policy/ConstantDifficultyPolicyV1.html) | Uses the same difficulty for all block types.
 [`ConstantDifficultyPolicyV2`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/policy/ConstantDifficultyPolicyV2.html) | Uses two sets of difficulties for `send` and `receive` block subtypes.
+[`BoundedWorkDifficultyPolicy`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/policy/BoundedWorkDifficultyPolicy.html) | Wraps a `WorkDifficultyPolicy` and restricts the multiplier to a specified range.
 
 You can also retrieve the constant values from the `NetworkConstants` class like so: `NetworkConstants.NANO.getWorkDifficulties()`.
 
@@ -60,6 +61,7 @@ Implementation | Description
 --- | ---
 [`CPUWorkGenerator`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/CPUWorkGenerator.html) | Generates work on the CPU within the JVM.
 [`NodeWorkGenerator`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/NodeWorkGenerator.html) | Generates work on an external node through the RPC interface.
+[`DPOWWorkGenerator`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/DPOWWorkGenerator.html) | Generates work using the [DPoW](https://dpow.nanocenter.org) or [BoomPow](https://bpow.banano.cc) external services. You will need to request access to use these services.
 
 **Important:** You should aim to reduce the number of instantiated `WorkGenerator` objects in your application as they spawn a background thread. Instances should be re-used throughout your application.
 
@@ -71,8 +73,10 @@ WorkGenerator workGen = new NodeWorkGenerator(rpc); // Read above, only create o
 ```java
 Block block = ...
 
-Future<WorkSolution> work = workGen.generate(block);
-WorkSolution workVal = work.get();
+GeneratedWork work = workGen.generate(block).get(); // Calling .get() will block and wait for a result
+System.out.println("Work = " + work.getWork());
+System.out.println("Difficulty = " + work.getDifficulty());
+System.out.println("Multiplier= " + work.getMultiplier());
 ```
 
 # Accounts
