@@ -72,11 +72,11 @@ Implementation | Description
 Example work generation:
 ```java
 // Declare your work generator (read above, only create one instance!)
-RpcQueryNode rpc = ...
+RpcQueryNode rpc = ...  // (Your RPC node)
 WorkGenerator workGen = new NodeWorkGenerator(rpc);
 
 // Generate the work
-Block block = ...
+Block block = ...  // (Your block)
 GeneratedWork result = workGen.generate(block).get(); // Calling .get() will block and wait for a result
 
 // Handle the result
