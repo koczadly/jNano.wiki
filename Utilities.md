@@ -71,16 +71,18 @@ Implementation | Description
 
 Example work generation:
 ```java
+// Declare your work generator (read above, only create one instance!)
 RpcQueryNode rpc = ...
-WorkGenerator workGen = new NodeWorkGenerator(rpc); // Read above, only create one instance!
-```
-```java
-Block block = ...
+WorkGenerator workGen = new NodeWorkGenerator(rpc);
 
-GeneratedWork work = workGen.generate(block).get(); // Calling .get() will block and wait for a result
-System.out.println("Work = " + work.getWork());
-System.out.println("Difficulty = " + work.getDifficulty());
-System.out.println("Multiplier= " + work.getMultiplier());
+// Generate the work
+Block block = ...
+GeneratedWork result = workGen.generate(block).get(); // Calling .get() will block and wait for a result
+
+// Handle the result
+System.out.println("Work = " + result.getWork());
+System.out.println("Difficulty = " + result.getDifficulty());
+System.out.println("Multiplier = " + result.getMultiplier());
 ```
 
 # Accounts
