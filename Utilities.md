@@ -77,13 +77,13 @@ WorkGenerator workGen = new NodeWorkGenerator(rpc);
 
 // Generate the work
 Block block = ...  // (Your block)
-Future<GeneratedWork> fWork= workGen.generate(block); // Sends the request
+Future<GeneratedWork> fWork= workGen.generate(block); // Request work generation
 GeneratedWork work = fWork.get();                     // Blocks until completed
 
 // Handle the result
-System.out.println("Work = " + work.getWork());
-System.out.println("Difficulty = " + work.getDifficulty());
-System.out.println("Multiplier = " + work.getMultiplier());
+System.out.printf("Work = %s%n",         work.getWork());
+System.out.printf("Difficulty = %s%n",   work.getDifficulty());
+System.out.printf("Multiplier = %.3f%n", work.getMultiplier());
 ```
 
 # Accounts
