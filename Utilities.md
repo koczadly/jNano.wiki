@@ -77,8 +77,8 @@ WorkGenerator workGen = new NodeWorkGenerator(rpc);
 
 // Generate the work
 Block block = ...  // (Your block)
-Future<GeneratedWork> fWork= workGen.generate(block); // Request work generation
-GeneratedWork work = fWork.get();                     // Blocks until completed
+Future<GeneratedWork> result = workGen.generate(block); // Request work generation
+GeneratedWork work = result.get();                      // Blocks until completed
 
 // Handle the result
 System.out.printf("Work = %s%n",          work.getWork());
