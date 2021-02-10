@@ -18,11 +18,11 @@ You can now initiate the Websocket connection through the use of the `connect()`
 
 Once the above is done, a listener should be registered for each topic you want to listen to. To do this, call any of the relevant `topicXXX()` methods returned by the call to `.getTopics()`, then call the `.registerListener(TopicListener)` method to register your listener. For example: `ws.getTopics().topicConfirmedBlocks().registerListener(myListener);`.
 
-Finally, you will need to subscribe to any of the topics through the `subscribe()` method. Some topics may support additional parameters and filters which you can pass through this method (check the table below), and others may also provide an update function for modifying existing filters. Calling the `subscribe()` methods will process them asynchronously, while the `subscribeBlocking()` variants will block and wait for an acknowledgement response from the server before continuing. The same concept applies to the `update` and `unsubscribe` methods.
+Finally, you will need to subscribe to any of the topics through the `subscribe()` method. Some topics may support additional arguments and filters which you can pass through this method (check the table below), and others may also provide an update function for modifying existing filters. Calling the `subscribe()` methods will process them asynchronously, while the `subscribeBlocking()` variants will block and wait for an acknowledgement response from the server before continuing. The same concept applies to the `update` and `unsubscribe` methods.
 
 ## Supported topics
 
-Topic | Method | Message class | Sub params | Update params 
+Topic | Method | Message class | Sub args | Update args 
 --- | --- | --- | --- | ---
 `confirmation` | [topicConfirmedBlocks()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicConfirmedBlocks--) | [TopicMessageConfirmation](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageConfirmation.html) | ✔ | ✔
 `active_difficulty` | [topicActiveDifficulty()](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/TopicRegistry.html#topicConfirmedBlocks--) | [TopicMessageActiveDifficulty](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/websocket/topic/message/TopicMessageActiveDifficulty.html) | ❌ | ❌
