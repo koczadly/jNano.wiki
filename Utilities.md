@@ -81,7 +81,7 @@ Future<GeneratedWork> result = workGen.generate(block); // Request work generati
 GeneratedWork work = result.get();                      // Blocks until completed
 
 // Handle the result
-System.out.printf("Work       = %s%n",          work.getWork());
+System.out.printf("Work       = %s%n",    work.getWork());
 System.out.printf("Difficulty = %s%n",    work.getDifficulty());
 System.out.printf("Multiplier = x%.3f%n", work.getMultiplier());
 ```
