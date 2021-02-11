@@ -48,7 +48,7 @@ The [`WorkDifficultyPolicy`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/la
 Implementation | Description
 --- | ---
 [`NodeWorkDifficultyPolicy`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/policy/NodeWorkDifficultyPolicy.html) | Retrieves the recommended difficulties from an external node through the RPC interface.
-[`ConstantDifficultyPolicyV1`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/policy/ConstantDifficultyPolicyV1.html) | Uses the same difficulty for all block types.
+[`ConstantDifficultyPolicy`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/policy/ConstantDifficultyPolicy.html) | Uses the same difficulty for all block types.
 [`ConstantDifficultyPolicyV2`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/policy/ConstantDifficultyPolicyV2.html) | Uses two sets of difficulties for `send` and `receive` block subtypes.
 [`BoundedWorkDifficultyPolicy`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/policy/BoundedWorkDifficultyPolicy.html) | Wraps a `WorkDifficultyPolicy` and restricts the multiplier to a specified range.
 
