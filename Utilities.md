@@ -113,6 +113,7 @@ If you wish to validate an address, static methods are also provided. [`isValidN
 String address = "ban_1bananobh5rat99qfgt1ptpieie5swmoth87thi74qgbfrij7dcgjiij94xr";
 NanoAccount.isValid(address, "ban");  // Returns true
 NanoAccount.isValid(address, "nano"); // Returns false (prefix doesn't match)
+NanoAccount.isValidNano(address);     // Returns false (prefix must be 'nano' or 'xrb')
 ```
 
 ## Deriving from a private key
