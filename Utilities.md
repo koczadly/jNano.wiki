@@ -72,15 +72,14 @@ Implementation | Description
 Example work generation:
 ```java
 // Declare your work generator (read above, only create one instance!)
-RpcQueryNode rpc = ...  // (Your RPC node)
-WorkGenerator workGen = new NodeWorkGenerator(rpc);
+WorkGenerator workGen = new CPUWorkGenerator();
 
 // Generate the work
 Block block = ...  // (Your block)
 Future<GeneratedWork> result = workGen.generate(block); // Request work generation
-GeneratedWork work = result.get();                      // Blocks until completed
+GeneratedWork work = result.get();                      // Blocks the thread until completed
 
-// Handle the result
+// Print the result
 System.out.printf("Work       = %s%n",    work.getWork());
 System.out.printf("Difficulty = %s%n",    work.getDifficulty());
 System.out.printf("Multiplier = x%.3f%n", work.getMultiplier());
