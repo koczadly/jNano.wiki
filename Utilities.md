@@ -78,12 +78,18 @@ WorkGenerator workGen = new CPUWorkGenerator();
 // Generate the work
 Block block = ...  // (Your block)
 Future<GeneratedWork> result = workGen.generate(block); // Request work generation
-GeneratedWork work = result.get();                      // Blocks the thread until completed
 
-// Print the result
-System.out.printf("Work       = %s%n",    work.getWork());
-System.out.printf("Difficulty = %s%n",    work.getDifficulty());
-System.out.printf("Multiplier = x%.3f%n", work.getMultiplier());
+try {
+    GeneratedWork work = result.get(); // Fetch the work (will block the thread until completion)
+    
+    // Print the result
+    System.out.printf("Work       = %s%n",    work.getWork());
+    System.out.printf("Difficulty = %s%n",    work.getDifficulty());
+    System.out.printf("Multiplier = x%.3f%n", work.getMultiplier());
+} catch (ExecutionException | InterruptedException e) {
+    // Work could not be generated
+    System.err.println("Could not generate work");
+}
 ```
 Sample console output:
 ```txt
