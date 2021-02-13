@@ -99,7 +99,7 @@ Multiplier = x5.656
 ```
 
 # Accounts
-Nano accounts can be represented by the [`NanoAccount`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAccount.html) class, which allows you to split and convert the address between different formats. This class supports any prefix, as long as the format and checksum computation remains the same as the official Nano network.
+Nano accounts can be represented by the [`NanoAccount`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAccount.html) class, which allows you to parse and convert the address between different formats. This class supports any prefix, as long as the format and checksum computation remains the same as the official Nano network.
 
 ## Construction
 To construct this class, use one of the available static parsing methods. For most use cases, the [`parse(String)`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/model/NanoAccount.html#parse-java.lang.String-) function would be appropriate. Other parse methods are available for parsing and verifying specific formats. Constructors are also offered for creating an account from a given array of bytes, or for changing the protocol identifier prefix.
