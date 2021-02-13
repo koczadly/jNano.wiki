@@ -78,7 +78,7 @@ WorkGenerator workGen = new CPUWorkGenerator();
 
 // Generate the work
 Block block = ...  // (Your block)
-Future<GeneratedWork> result = workGen.generate(block); // Request work generation
+FutureWork result = workGen.generate(block); // Request work generation
 
 try {
     GeneratedWork work = result.get(); // Fetch the work (will block the thread until completion)
