@@ -61,7 +61,7 @@ ws.getTopics().topicConfirmedBlocks().registerListener((message, context) -> {
 
 // Subscribe to the confirmed blocks topic, and specify filters and configuration
 boolean subscribed = ws.getTopics().topicConfirmedBlocks().subscribeBlocking(
-        new TopicConfirmation.SubParams()
+        new TopicConfirmation.SubArgs()
                 .includeElectionInfo() // Include election info in the messages
                 .filterAccounts( // Account filter (only include blocks belonging to these accounts)
                         "nano_34qjpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiz",
