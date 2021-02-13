@@ -66,7 +66,7 @@ Implementation | Description
 [`OpenCLWorkGenerator`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/OpenCLWorkGenerator.html) | Generates work on an OpenCL device (eg. GPU).<br>*May not be supported for all devices and operating systems.*
 [`CPUWorkGenerator`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/CPUWorkGenerator.html) | Generates work on the CPU within the JVM.<br>*This method may be inefficient, but is a reliable source of work generation.*
 [`NodeWorkGenerator`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/NodeWorkGenerator.html) | Generates work on an external node through the RPC interface.
-[`CombinedWorkGenerator`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/CombinedWorkGenerator.html) | Combines multiple `WorkGenerator` objects to compute in parallel.
+[`CombinedWorkGenerator`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/CombinedWorkGenerator.html) | Combines multiple `WorkGenerator` objects to compute in parallel.<br>*Eg: multiple work peers, multiple GPU devices, CPU and GPU.*
 [`DPOWWorkGenerator`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/DPOWWorkGenerator.html) | Generates work using the [DPoW](https://dpow.nanocenter.org) or [BoomPow](https://bpow.banano.cc) external services. You will need to request access to use these services.
 
 **Important:** You should aim to reduce the number of instantiated `WorkGenerator` objects in your application as they spawn a background thread. Instances should be re-used throughout your application.
