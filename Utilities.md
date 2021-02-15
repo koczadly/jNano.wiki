@@ -63,7 +63,7 @@ The [`WorkGenerator`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk
 
 Implementation | Description
 --- | ---
-[`OpenCLWorkGenerator`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/OpenCLWorkGenerator.html) | Generates work on an OpenCL device (eg. GPU).<br>*May not be supported for all devices and operating systems.*
+[`OpenCLWorkGenerator`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/OpenCLWorkGenerator.html) | Generates work on an OpenCL compatible device (eg. GPU).<br>*May not be supported for all devices and operating systems. This is usually faster than the default nano-node work generation implementation.*
 [`CPUWorkGenerator`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/CPUWorkGenerator.html) | Generates work on the CPU within the JVM.<br>*This method may be inefficient, but is a reliable source of work generation.*
 [`NodeWorkGenerator`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/NodeWorkGenerator.html) | Generates work on an external node through the RPC interface.
 [`CombinedWorkGenerator`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/util/workgen/CombinedWorkGenerator.html) | Combines multiple `WorkGenerator` objects to compute in parallel.<br>*Eg: multiple work peers, multiple GPU devices, CPU and GPU.*
