@@ -113,10 +113,10 @@ If you're planning on doing wallet-related actions, you should consider using th
 ```java
 // Construct the specification
 RpcWalletSpecification spec = RpcWalletSpecification.builder()
-		.rpcClient(RpcServiceProviders.nanex())
-		.defaultRepresentative("nano_3caprkc56ebsaakn4j4n7g9p8h358mycfjcyzkrfw1nai6prbyk8ihc5yjjk")
-		.workGenerator(new OpenCLWorkGenerator())
-		.build();
+        .rpcClient(RpcServiceProviders.nanex())
+        .defaultRepresentative("nano_3caprkc56ebsaakn4j4n7g9p8h358mycfjcyzkrfw1nai6prbyk8ihc5yjjk")
+        .workGenerator(new OpenCLWorkGenerator())
+        .build();
 
 HexData privateKey = new HexData("183A1DEDCA9CD37029456C8A2ED31460A0E9A8D18032676010AC11B02A442417");
 LocalRpcWalletAccount account = new LocalRpcWalletAccount(spec, privateKey);
@@ -128,8 +128,8 @@ System.out.printf("Balance: %s%n", account.getBalance());
 
 // Send funds
 HexData hash = account.sendFunds(
-		NanoAccount.parseAddress("nano_34prihdxwz3u4ps8qjnn14p7ujyewkoxkwyxm3u665it8rg5rdqw84qrypzk"),
-		NanoAmount.valueOfNano("0.0001"));
+        NanoAccount.parseAddress("nano_34prihdxwz3u4ps8qjnn14p7ujyewkoxkwyxm3u665it8rg5rdqw84qrypzk"),
+        NanoAmount.valueOfNano("0.0001"));
 System.out.printf("Send block hash: %s%n", hash);
 ```
 
