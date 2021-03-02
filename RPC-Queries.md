@@ -124,14 +124,13 @@ LocalRpcWalletAccount account = new LocalRpcWalletAccount(spec, privateKey);
 System.out.printf("Using account %s%n", account.getAddress());
 
 // Receive pending funds
-account.receiveAllPending();
+System.out.printf("Received %,d blocks%n", account.receiveAllPending().size());
 System.out.printf("Balance: %s%n", account.getBalance());
 
 // Send funds
-HexData hash = account.sendFunds(
+System.out.printf("Send block hash: %s%n", account.sendFunds(
         NanoAccount.parseAddress("nano_34prihdxwz3u4ps8qjnn14p7ujyewkoxkwyxm3u665it8rg5rdqw84qrypzk"),
-        NanoAmount.valueOfNano("0.0001"));
-System.out.printf("Send block hash: %s%n", hash);
+        NanoAmount.valueOfNano("0.0001")););
 ```
 
 ## Exceptions table
