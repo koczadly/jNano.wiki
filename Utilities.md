@@ -159,7 +159,7 @@ The following example will convert Nano into raw:
 ```java
 NanoAmount amount = NanoAmount.valueOfNano("27.4");
 
-String str = amount.toString();     // "27.4 Nano"
+String str = amount.toString();     // "27.4 NANO"
 BigInteger raw = amount.getAsRaw(); // 27400000000000000000000000000000
 ```
 
