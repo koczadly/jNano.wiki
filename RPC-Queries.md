@@ -3,7 +3,7 @@ A query request is simply a command which can be sent to the official Nano node 
 
 Requests are first serialized into the relevant JSON syntax and then sent over the HTTP protocol to the specified node address and port. From here the node will execute the command and feedback any necessary information as a response, which is then deserialized into the appropriate class.
 
-***Note: If you're using an external third-party RPC service, consider reading the [appropriate section](#third-party-rpc-providers).***
+***Note: If you're using an external or public RPC service, consider reading the [section on third-party services](#third-party-rpc-providers).***
 
 ## Node configuration
 View [the official Nano documentation](https://docs.nano.org/running-a-node/configuration/) for further detailed information on node configuration.
