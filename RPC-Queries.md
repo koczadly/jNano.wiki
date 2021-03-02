@@ -130,7 +130,7 @@ System.out.printf("Balance: %s%n", account.getBalance());
 // Send funds
 System.out.printf("Send block hash: %s%n", account.sendFunds(
         NanoAccount.parseAddress("nano_34prihdxwz3u4ps8qjnn14p7ujyewkoxkwyxm3u665it8rg5rdqw84qrypzk"),
-        NanoAmount.valueOfNano("0.0001")););
+        NanoAmount.valueOfNano("0.0001")));
 ```
 
 ## Exceptions table
