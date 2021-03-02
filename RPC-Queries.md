@@ -3,6 +3,8 @@ A query request is simply a command which can be sent to the official Nano node 
 
 Requests are first serialized into the relevant JSON syntax and then sent over the HTTP protocol to the specified node address and port. From here the node will execute the command and feedback any necessary information as a response, which is then deserialized into the appropriate class.
 
+***Note: If you're using an external third-party RPC service, consider reading the [appropriate section](#third-party-rpc-providers).***
+
 ## Node configuration
 View [the official Nano documentation](https://docs.nano.org/running-a-node/configuration/) for further detailed information on node configuration.
 
@@ -17,14 +19,7 @@ In order to make RPC requests, the external node needs to be correctly configure
 # How to use the library
 Use the [RpcQueryNode](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/RpcQueryNode.html) class to specify a remote node which accepts RPC requests and handles all requests. Each instance represents a different node endpoint (ip/port), allowing your program to operate with multiple nodes if necessary. **If an IP address and port are not specified, then the library will default to using localhost on port 7076.**
 
-You could also use the creation methods offered by the [`RpcServiceProviders`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/RpcServiceProviders.html) to connect to publicly available RPC API services.
-
 To specify a request and parameters, use one of the available pre-defined classes listed in the lookup table at the bottom of this page, or create your own for unsupported operations or custom nodes.
-
-**If you want to make a synchronous request** (using the current thread), pass the request instance to the `processRequest` function, and the node's response will be returned as the suitable class or an `RpcException` will be thrown.
-
-**To make asynchronous requests** (using a separate thread), pass the request instance to the `processRequestAsync` function, 
-along with a `QueryCallback` instance for handling the response. Once the command has been processed by the remote node, the appropriate callback function will be called from the thread, where either the response or exception can be handled. Alternatively (or in conjunction), you can utilise the `Future` object returned by the async method(s) for retrieving responses, checking the status of the requests, or cancelling queued requests.
 
 ## Examples
 ### Synchronous queries (blocking)
@@ -108,6 +103,34 @@ if(futureResponse.isDone()) {
     ResponseVersion ver = futureResponse.get();
     System.out.println("Node version: " + ver.getNodeVendor());
 }
+```
+
+## Third-party RPC providers
+A range of pre-defined public RPC providers are available in the [`RpcServiceProviders`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/util/RpcServiceProviders.html) class through static methods. These offer additional parsing of their own special exception messages and allow you to easily provide any API keys.
+
+If you're planning on doing wallet-related actions, you should consider using the [`LocalRpcWalletAccount`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/util/wallet/LocalRpcWalletAccount.html) helper class. This class allows you to send and receive funds *without* sending and exposing the private key to the external node, as all blocks are created and signed locally. Consider the example usage:
+
+```java
+// Construct the specification
+RpcWalletSpecification spec = RpcWalletSpecification.builder()
+		.rpcClient(RpcServiceProviders.nanex())
+		.defaultRepresentative("nano_3caprkc56ebsaakn4j4n7g9p8h358mycfjcyzkrfw1nai6prbyk8ihc5yjjk")
+		.workGenerator(new OpenCLWorkGenerator())
+		.build();
+
+HexData privateKey = new HexData("183A1DEDCA9CD37029456C8A2ED31460A0E9A8D18032676010AC11B02A442417");
+LocalRpcWalletAccount account = new LocalRpcWalletAccount(spec, privateKey);
+System.out.printf("Using account %s%n", account.getAddress());
+
+// Receive pending funds
+account.receiveAllPending();
+System.out.printf("Balance: %s%n", account.getBalance());
+
+// Send funds
+HexData hash = account.sendFunds(
+		NanoAccount.parseAddress("nano_34prihdxwz3u4ps8qjnn14p7ujyewkoxkwyxm3u665it8rg5rdqw84qrypzk"),
+		NanoAmount.valueOfNano("0.0001"));
+System.out.printf("Send block hash: %s%n", hash);
 ```
 
 ## Exceptions table
