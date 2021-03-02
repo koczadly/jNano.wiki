@@ -113,11 +113,12 @@ If you're planning on doing wallet-related actions, you should consider using th
 ```java
 // Construct the specification
 RpcWalletSpecification spec = RpcWalletSpecification.builder()
-        .rpcClient(RpcServiceProviders.nanex())
+        .rpcClient(RpcServiceProviders.nanex()) // Use nanex.cc public API
+        .workGenerator(new OpenCLWorkGenerator()) // Use local work generation on the GPU
         .defaultRepresentative("nano_3caprkc56ebsaakn4j4n7g9p8h358mycfjcyzkrfw1nai6prbyk8ihc5yjjk")
-        .workGenerator(new OpenCLWorkGenerator())
         .build();
 
+// Create account from private key
 HexData privateKey = new HexData("183A1DEDCA9CD37029456C8A2ED31460A0E9A8D18032676010AC11B02A442417");
 LocalRpcWalletAccount account = new LocalRpcWalletAccount(spec, privateKey);
 System.out.printf("Using account %s%n", account.getAddress());
