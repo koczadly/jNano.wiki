@@ -139,6 +139,7 @@ The below table contains a list of supported RPC exceptions that are automatical
 Exception class | Description
 | --- | --- |
 [`RpcException`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcException.html)<br><sup>*Base exception class*</sup> | The default superclass RPC exception, thrown if there is an error with the query or node.
+[`RpcExternalException`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcExternalException.html) | Base exception for errors returned by the node.
 [`RpcInvalidArgumentException`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcInvalidArgumentException.html) | Thrown if one of the given request arguments are not valid.
 [`RpcEntityNotFoundException`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcEntityNotFoundException.html) | Thrown if one of the referenced entities (eg. account, wallet, block hash) do not exist.
 [`RpcWalletLockedException`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcWalletLockedException.html) | Thrown when a query needs access to a wallet which is currently locked.
@@ -148,10 +149,10 @@ Exception class | Description
 [`RpcCommandNotAllowedException`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcCommandNotAllowedException.html)<br><sup>*Extends `RpcFeatureDisabledException`*</sup> | Thrown when a request command is blocked.<br>*These could be unsafe commands available only on the beta network, or blocked commands from a third-party node gateway.*
 [`RpcRequestCancelledException`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcRequestCancelledException.html) | Thrown if a request was cancelled before it could be completed (eg. work generation request through `work_cancel`).
 [`RpcInvalidRequestJsonException`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcInvalidRequestJsonException.html) | Thrown if the node was unable to parse the sent request.<br/>*Ensure you are using the right version of jNano for the node version you are using.*
-[`RpcInvalidResponseException`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcInvalidResponseException.html) | Thrown if the node returns an invalid JSON response.<br/>*Ensure you are using the right version of jNano for the node version you are using.*
 [`RpcUnknownCommandException`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcUnknownCommandException.html) | Thrown if the node does not understand the request command.<br/>*Ensure you are using the right version of jNano for the node version you are using.*
 [`RpcInternalException`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcInternalException.html) | Thrown if the node encounters an internal error.
 [`RpcUnrecognizedException`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcUnrecognizedException.html) | Thrown if the underlying exception type, category or details could not be determined.
+[`RpcInvalidResponseException`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/exception/RpcInvalidResponseException.html) | Thrown if the node returns an invalid JSON response.<br/>*Ensure you are using the right version of jNano for the node version you are using.*
 
 ## Command lookup table
 Below is a list of request and response commands currently supported by jNano. Request classes are located in the `uk.oczadly.karl.jnano.rpc.request.{category}` packages, and response classes are in the `uk.oczadly.karl.jnano.rpc.response` package.
