@@ -134,7 +134,8 @@ System.out.printf("Received %,d blocks%n", account.receiveAll().size());
 // Send funds to another account
 System.out.printf("Send block hash: %s%n", account.send(
         NanoAccount.parseAddress("nano_34prihdxwz3u4ps8qjnn14p7ujyewkoxkwyxm3u665it8rg5rdqw84qrypzk"),
-        NanoAmount.valueOfNano("0.0001")));
+        NanoAmount.valueOfNano("0.0001"))
+        .getHash());
 ```
 
 ## Exceptions table
