@@ -95,12 +95,11 @@ Account balance: 12,888,717.767914… Nano
 
 You can also retrieve a `Future` object from the call, like so:
 ```java
-Future<ResponseVersion> futureResponse = node.processRequestAsync(new RequestVersion());
+Future<ResponseVersion> versionRes = node.processRequestAsync(new RequestVersion());
 
 // ... elsewhere in your program ...
-
-if(futureResponse.isDone()) {
-    ResponseVersion ver = futureResponse.get();
+if (versionRes.isDone()) {
+    ResponseVersion ver = versionRes.get();
     System.out.println("Node version: " + ver.getNodeVendor());
 }
 ```
