@@ -110,7 +110,7 @@ A range of pre-defined public RPC providers are available in the [`RpcServicePro
 If you want to perform wallet-related actions when using an untrusted or unsafe RPC service, you should consider using the [`LocalRpcWalletAccount`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/util/wallet/LocalRpcWalletAccount.html) class. This allows you to send and receive funds *without exposing the private key* to the node, as all blocks are created and signed locally. Consider the example code below:
 
 ```java
-RpcQueryNode rpcClient = RpcServiceProviders.nanos(); // Use nanex.cc public RPC API
+RpcQueryNode rpcClient = RpcServiceProviders.nanex(); // Use nanex.cc public RPC API
 
 // Construct a block producer object with your configuration
 BlockProducer blockProducer = new StateBlockProducer(
