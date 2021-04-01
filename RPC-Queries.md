@@ -107,7 +107,7 @@ if (versionRes.isDone()) {
 ## Third-party RPC providers
 A range of pre-defined public RPC providers are available in the [`RpcServiceProviders`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/util/RpcServiceProviders.html) class through static methods. These offer additional parsing of their own special exception messages and allow you to easily provide any API keys.
 
-If you wish to do wallet-related actions with an untrusted RPC service, you should consider using the [`LocalRpcWalletAccount`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/util/wallet/LocalRpcWalletAccount.html) helper class. This class allows you to send and receive funds *without* exposing the private key to the external node, as all blocks are created and signed locally. Consider the example usage:
+If you want to perform wallet-related actions when using an untrusted or unsafe RPC service, you should consider using the [`LocalRpcWalletAccount`](https://www.javadoc.io/doc/uk.oczadly.karl/jnano/latest/uk/oczadly/karl/jnano/rpc/util/wallet/LocalRpcWalletAccount.html) class. This allows you to send and receive funds *without exposing the private key* to the node, as all blocks are created and signed locally. Consider the example code below:
 
 ```java
 RpcQueryNode rpcClient = RpcServiceProviders.nanos(); // Use nanex.cc public RPC API
@@ -123,7 +123,7 @@ BlockProducer blockProducer = new StateBlockProducer(
 // Create account from private key
 LocalRpcWalletAccount account = new LocalRpcWalletAccount(
         new HexData("183A1DEDCA9CD37029456C8A2ED31460A0E9A8D18032676010AC11B02A442417"), // Private key
-        rpcClient, blockProducer); // Using our RPC client and BlockProducer defined above
+        rpcClient, blockProducer); // Using the RPC client and BlockProducer defined above
 
 // Print account info
 System.out.printf("Using account address %s%n", account.getAccount());
